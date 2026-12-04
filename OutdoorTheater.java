@@ -19,7 +19,7 @@ public class OutdoorTheater extends Theater implements Delivery {
     }
 
     public List<Bookable> getSpots() {
-        return admissions;
+        return new ArrayList<Bookable>(admissions);
     }
 
     public List<Snack> orderDelivery() {

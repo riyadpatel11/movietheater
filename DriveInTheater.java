@@ -9,7 +9,7 @@ public class DriveInTheater extends Theater implements Concession {
         setSpaces(spaces);
     }
 
-    public IndoorTheater() {
+    public DriveInTheater() {
         super();
         setSpaces(new ArrayList<ParkingSpace>());
     }
@@ -19,7 +19,7 @@ public class DriveInTheater extends Theater implements Concession {
     }
 
     public List<Bookable> getSpots() {
-        return spaces;
+        return new ArrayList<Bookable>(spaces);
     }
 
     public List<Snack> buyItems() {

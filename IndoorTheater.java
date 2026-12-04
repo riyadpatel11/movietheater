@@ -18,7 +18,7 @@ public class IndoorTheater extends Theater implements Concession {
     }
 
     public List<Bookable> getSpots() {
-        return seats;
+        return new ArrayList<Bookable>(seats);
     }
 
     public List<Snack> buyItems() {
