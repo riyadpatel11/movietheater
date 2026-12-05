@@ -1,16 +1,17 @@
 package ticketing;
 
-import java.util.ArrayList;
-import java.util.List;
-import bookable.Bookable;
+import java.util.*;
+import java.time.*;
+import theater.*;
+import bookable.*;
 
 public class Screening {
     private List<Movie> movies;
     private Theater theater;
-    private Time showTime;
+    private LocalDateTime showTime;
     private List<Bookable> reserved;
     
-    public Screening(Movie movie, Theater theater, Time showTime) {
+    public Screening(Movie movie, Theater theater, LocalDateTime showTime) {
         movies = new ArrayList<>();
         addMovie(movie);
 
@@ -21,9 +22,9 @@ public class Screening {
     }
 
     //getters
-    public List<Movie> getMovies()      { return new ArrayList<>(movies); }
-    public Theater getTheater()         { return theater; }
-    public Time getShowTime()           { return showTime; }
+    public List<Movie> getMovies()     { return new ArrayList<>(movies); }
+    public Theater getTheater()        { return theater; }
+    public LocalDateTime getShowTime() { return showTime; }
     
     //helpers
     public boolean addMovie(Movie movie) {
@@ -46,6 +47,10 @@ public class Screening {
         return totalRuntime;
     }
 
+    public boolean hasStarted() {
+        return LocalDateTime.now().isAfter(showTime);
+    }
+
     public List<Bookable> getAvailableBookables() { 
         List<Bookable> availableBookables = new ArrayList<>(theater.getSpots());
 
@@ -62,7 +67,7 @@ public class Screening {
     }
 
     public boolean isAvailable(Bookable spot) {
-        List <Bookable> spots = theater.getSpots();
+        List<Bookable> spots = theater.getSpots();
 
         return spots.contains(spot) && !reserved.contains(spot);
     }

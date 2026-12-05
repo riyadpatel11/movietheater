@@ -1,4 +1,4 @@
 package ticketing;
 
 
-public enum TicketStatus { OPEN, RESERVED }
+public enum TicketStatus { RESERVED, CANCELLED }
