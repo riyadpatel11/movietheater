@@ -1,0 +1,27 @@
+package ticketing;
+
+/*
+ * 
+ */
+public class Movie {
+    private final String name;
+    private final String genre;
+    private final MovieRating rating;
+    private final int runtime;
+    private final Date releaseDate;
+
+    public Movie(String name, String genre, MovieRating rating, int runtime, Date releaseDate) {
+        this.name = name;
+        this.genre = genre;
+        this.rating = rating;
+        this.runtime = runtime;
+        this.releaseDate = releaseDate;
+    }
+
+    //getters
+    public String getName()        { return name; }
+    public String getGenre()       { return genre; }
+    public MovieRating getRating() { return rating; }
+    public int getRuntime()        { return runtime; }
+    public Date getReleaseDate()   { return releaseDate; }
+}
