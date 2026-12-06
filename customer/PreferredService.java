@@ -1,3 +1,5 @@
+package customer;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -13,7 +15,6 @@ public class PreferredService implements CustomerService {
         return "Preferred";
     }
 
-    // no discounts
     public double getDiscountRate() {
         return DISCOUNT_RATE;
     }

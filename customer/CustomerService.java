@@ -1,3 +1,5 @@
+package customer;
+
 import java.util.List;
 
 // Interface for a level of service a customer gets in our system.

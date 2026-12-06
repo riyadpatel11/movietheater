@@ -1,6 +1,7 @@
 package ticketing;
 
 import bookable.*;
+import customer.Customer;
 
 public class Ticket {
     private final int ticketID;
@@ -31,8 +32,8 @@ public class Ticket {
     public boolean cancelTicket() { 
         if (status != TicketStatus.CANCELLED) {
             status = TicketStatus.CANCELLED;
-            bookable.cancelReservation();
-            //TODO customer.removeTicket(); 
+            screening.cancel(bookable);
+            customer.removeTicket(this); 
 
             return true;
         }
