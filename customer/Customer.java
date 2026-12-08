@@ -10,19 +10,28 @@ import ticketing.Ticket;
 // Represent a user of our online booking system. Has a name and an email
 // Customer can upgrade to preferred status to receive access to more benefits
 public class Customer {
+    public static final int MIN_PASSWORD_LENGTH = 8;
+
     private String name;
     private final String email;
+    private String password;
     private CustomerService service;
     private final List<Ticket> tickets;
 
     // constructor creates customer with access to basic services
-    public Customer(String name, String email) {
+    public Customer(String name, String email, String password) {
         this.name = validatedName(name);
 
         if (!isValidEmail(email)) {
             throw new IllegalArgumentException("Invalid email: " + email);
         }
+
+        if (!isValidPassword(password)) {
+            throw new IllegalArgumentException("Password must be at least " + MIN_PASSWORD_LENGTH + " characters with no space");
+        }
+
         this.email = email.trim();
+        this.password = password;
         this.service = new BasicService();
         this.tickets = new ArrayList<>();
     }
@@ -72,6 +81,24 @@ public class Customer {
         return service.calculateTicketPrice(bookable.getPrice());
     }
 
+    //
+    // Password related methods
+    //
+
+    public boolean checkPassword(String attempt) {
+        return password.equals(attempt);
+    }
+
+    // chnages and returns true if correct current was given and new password is valid
+    public boolean changePassword(String currentPassword, String newPassword) {
+        if (!checkPassword(currentPassword) || !isValidPassword(newPassword)) {
+            return false;
+        }
+
+        password = newPassword;
+        return true;
+    }
+
     // Methods related to tickets
 
     public void addTicket(Ticket ticket) {
@@ -98,6 +125,11 @@ public class Customer {
     // basic email check taht uses a rgex expression to determine if a valid email is entered
     private static boolean isValidEmail(String email) {
         return email != null && email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
+    }
+
+    // password validity check
+    private static boolean isValidPassword(String password) {
+        return password != null && password.length() >= MIN_PASSWORD_LENGTH && !password.contains(" ");
     }
 
     // equal if same email
