@@ -1,5 +1,7 @@
 package ticketing;
 
+import javax.swing.*;
+
 /*
  * 
  */
@@ -9,13 +11,15 @@ public class Movie {
     private final MovieRating rating;
     private final int runtime;
     private final Date releaseDate;
+    private final ImageIcon icon;
 
-    public Movie(String name, String genre, MovieRating rating, int runtime, Date releaseDate) {
+    public Movie(String name, String genre, MovieRating rating, int runtime, Date releaseDate, ImageIcon icon) {
         this.name = name;
         this.genre = genre;
         this.rating = rating;
         this.runtime = runtime;
         this.releaseDate = releaseDate;
+        this.icon = icon;
     }
 
     //getters
@@ -24,4 +28,5 @@ public class Movie {
     public MovieRating getRating() { return rating; }
     public int getRuntime()        { return runtime; }
     public Date getReleaseDate()   { return releaseDate; }
+    public ImageIcon getIcon()     { return icon; }
 }
