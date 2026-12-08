@@ -10,7 +10,7 @@ import ticketing.Ticket;
 // Represent a user of our online booking system. Has a name and an email
 // Customer can upgrade to preferred status to receive access to more benefits
 public class Customer {
-    public static final int MIN_PASSWORD_LENGTH = 6;
+    public static final int MIN_PASSWORD_LENGTH = 8;
 
     private String name;
     private final String email;
