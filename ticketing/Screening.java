@@ -47,6 +47,10 @@ public class Screening {
         return totalRuntime;
     }
 
+    public LocalDateTime getEndTime() {
+        return showTime.plusMinutes(getTotalRuntime());
+    }
+
     public boolean hasStarted() {
         return LocalDateTime.now().isAfter(showTime);
     }
