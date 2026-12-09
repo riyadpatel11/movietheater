@@ -49,12 +49,12 @@ public class TicketingSystem {
 
     //helper method to validate string input
     private boolean validateInput(String input) {
-        return input == null || input.isBlank();
+        return input != null && !input.trim().isEmpty();
     }
 
-    public boolean addAccount(String name, String email) {
+    public boolean addAccount(String name, String email, String password) {
         //validate input
-        if (!validateInput(name) || !validateInput(email)) { return false; }
+        if (!validateInput(name) || !validateInput(email) || !validateInput(password)) { return false; }
 
         //check customer doesn't already exist
         for (Customer customer : customers) {
@@ -63,10 +63,14 @@ public class TicketingSystem {
             }
         }
 
-        //create and add customer
-        Customer customer = new Customer(name, email);
-        customers.add(customer);
-
+        try {
+            //create and add customer
+            Customer customer = new Customer(name, email, password);
+            customers.add(customer);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+        
         return true;
     }
 
@@ -277,7 +281,7 @@ public class TicketingSystem {
         if (!screening.reserve(bookable)) { return null; }
 
         //create ticket
-        Ticket ticket = new Ticket(ticketID++, bookable.getPrice(), TicketStatus.RESERVED, customer, screening, bookable);
+        Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer, screening, bookable);
         customer.addTicket(ticket);
 
         return ticket;

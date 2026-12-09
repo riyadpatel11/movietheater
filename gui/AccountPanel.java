@@ -16,6 +16,11 @@ public class AccountPanel extends JPanel{
     private final JLabel emailLabel;
     private final JLabel tierLabel;
 
+    // keep tabs as fields to be able to refresh them
+    private final UpgradePanel upgradePanel;
+    private final ManageBookingsPanel bookingsPanel;
+    private final ChangePasswordPanel passwordPanel;
+
 
     public AccountPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
@@ -42,13 +47,15 @@ public class AccountPanel extends JPanel{
         header.add(info);
         add(header, BorderLayout.NORTH);
 
-        JPanel upgradePanel = new UpgradePanel();
-        JPanel passwordPanel = new ChangePasswordPanel();
+        // tabs
+        upgradePanel = new UpgradePanel(mainFrame, this);
+        passwordPanel = new ChangePasswordPanel(mainFrame, this);
+        bookingsPanel = new ManageBookingsPanel(mainFrame, this);
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Upgrade to Preferred", upgradePanel);
+        tabs.addTab("Manage Bookings", bookingsPanel);
         tabs.addTab("Change Password", passwordPanel);
-        
         
         add(tabs, BorderLayout.CENTER);
 
@@ -59,8 +66,6 @@ public class AccountPanel extends JPanel{
         JPanel footer = new JPanel(new FlowLayout());
         footer.add(signOutButton);
         add(footer, BorderLayout.SOUTH);
-
-        refresh();
     }
 
     public void refresh() {
@@ -72,6 +77,10 @@ public class AccountPanel extends JPanel{
         nameLabel.setText("Name: " + customer.getName());
         emailLabel.setText("Email: " + customer.getEmail());
         tierLabel.setText("Tier: " + customer.getService().getTierName());
+
+        upgradePanel.refresh();
+        bookingsPanel.refresh();
+        passwordPanel.refresh();
     }
 
     private void signOut() {
