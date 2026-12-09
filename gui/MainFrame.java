@@ -6,6 +6,7 @@ import java.awt.event.*;
 import javax.swing.*;
 
 import customer.Customer;
+import ticketing.TicketingSystem;
 
 // Main window of the map
 public class MainFrame extends JFrame{
@@ -13,6 +14,7 @@ public class MainFrame extends JFrame{
     private final JPanel cards;
     private final SearchPanel searchPanel;
     private final AccountPanel accountPanel;
+    private final TicketingSystem ticketingSystem;
 
     private Customer customer;
 
@@ -20,6 +22,8 @@ public class MainFrame extends JFrame{
         super("Movie Theater");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1000, 800);
+
+        ticketingSystem = new TicketingSystem();
 
         cardLayout = new CardLayout();
         cards = new JPanel(cardLayout);
@@ -42,6 +46,10 @@ public class MainFrame extends JFrame{
 
     public Customer getCustomer() {
         return customer;
+    }
+
+    public TicketingSystem getTicketingSystem() {
+        return ticketingSystem;
     }
 
     public void signIn(Customer customer) {
