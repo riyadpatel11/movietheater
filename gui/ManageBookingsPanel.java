@@ -5,7 +5,6 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 
 import customer.Customer;
 
@@ -22,7 +21,6 @@ public class ManageBookingsPanel extends JPanel {
     private static DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("EEE MMM d, h:mm a");
 
     private MainFrame mainFrame;
-    private AccountPanel accountPanel;
 
     private DefaultTableModel tableModel;
     private JTable bookingsTable;
@@ -30,7 +28,6 @@ public class ManageBookingsPanel extends JPanel {
 
     public ManageBookingsPanel(MainFrame mainFrame, AccountPanel accountPanel) {
         this.mainFrame = mainFrame;
-        this.accountPanel = accountPanel;
         this.tickets = new ArrayList<>();
 
         setLayout(new BorderLayout(10,10));
