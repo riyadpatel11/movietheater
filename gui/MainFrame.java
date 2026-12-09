@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.*;
 
 import javax.swing.*;
 
@@ -10,11 +11,16 @@ import ticketing.TicketingSystem;
 
 // Main window of the map
 public class MainFrame extends JFrame{
+    private final static String ACCOUNT = "account";
+    private final static String SIGN_IN = "sign-in";
+
     private final CardLayout cardLayout;
     private final JPanel cards;
-    private final AccountPanel accountPanel;
-    private final TicketingSystem ticketingSystem;
 
+    private final AccountPanel accountPanel;
+    private final SignInPanel signInPanel;
+
+    private final TicketingSystem ticketingSystem;
     private Customer customer;
 
     public MainFrame() {
@@ -29,12 +35,14 @@ public class MainFrame extends JFrame{
 
         // Add pages
         accountPanel = new AccountPanel(this);
+        signInPanel = new SignInPanel(this);
 
-        cards.add(tempSignInPage(), "sign-in");
-        cards.add(accountPanel, "account");
+        // cards.add(tempSignInPage(), "sign-in");
+        cards.add(signInPanel, SIGN_IN);
+        cards.add(accountPanel, ACCOUNT);
 
         add(cards);
-        showPage("sign-in");
+        showPage(SIGN_IN);
     }
 
     public void showPage(String name) {
@@ -49,15 +57,28 @@ public class MainFrame extends JFrame{
         return ticketingSystem;
     }
 
-    public void signIn(Customer customer) {
+    public void signIn(Customer customer) throws IOException, ClassNotFoundException{
         this.customer = customer;
         accountPanel.refresh();
-        showPage("account");
+        showPage(ACCOUNT);
+
+        FileOutputStream fos = new FileOutputStream("customer.txt");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        oos.writeObject(customer);
+
+        FileInputStream fis = new FileInputStream("customer.txt");
+        ObjectInputStream ois = new ObjectInputStream(fis);
+        Customer cs = (Customer)ois.readObject();
+
+        System.out.println(cs);
+
+        oos.close();
+        ois.close();
     }
 
     public void signOut() {
         customer = null;
-        showPage("sign-in");
+       showPage(SIGN_IN);
     }
 
     // REPLACE
@@ -71,7 +92,12 @@ public class MainFrame extends JFrame{
 
     private class TempSignInListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            signIn(new Customer("Daniel", "daniel@example.com", "password"));
+            try{
+                signIn(new Customer("Daniel", "daniel@example.com", "password"));
+            } catch (Exception ex) {
+                System.out.println("Boom" + ex.getMessage());
+            }
+            
         }
     }
 }

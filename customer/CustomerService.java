@@ -1,12 +1,13 @@
 package customer;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Interface for a level of service a customer gets in our system.
 // Each Customer holds a CustomerSerice object that corresponds to a certain level of benefits.
 // By default, Customer has BasicService which can be upgraded to PreferredService (Strategy pattern).
 // Faciltiates addition of new tiers: they should all implement this interface
-public interface CustomerService {
+public interface CustomerService extends Serializable {
 
     // return the name of the tier corresponding to the services the customer receives (for GUI)
     String getTierName();
