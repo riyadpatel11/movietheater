@@ -3,13 +3,12 @@ package ticketing;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import bookable.Bookable;
 import theater.*;
 import customer.*;
 
@@ -263,5 +262,66 @@ public class TicketingSystem {
         }
 
         return matches;
+    }
+
+    /* Booking Methods 
+     * 
+     */
+    //
+    public Ticket bookSingleTicket(Customer customer, Screening screening, Bookable bookable) {
+        //validate input
+        if (customer == null || screening == null || bookable == null) { return null; }
+        if (!customers.contains(customer)) { return null; }
+        if (!theaters.contains(screening.getTheater())) { return null; }
+        if (screening.hasStarted()) { return null; }
+        if (!screening.reserve(bookable)) { return null; }
+
+        //create ticket
+        Ticket ticket = new Ticket(ticketID++, bookable.getPrice(), TicketStatus.RESERVED, customer, screening, bookable);
+        customer.addTicket(ticket);
+
+        return ticket;
+    }
+
+    //
+    public List<Ticket> bookGroupTickets(Customer customer, Screening screening, List<Bookable> bookables) {
+        List<Ticket> tickets = new ArrayList<>();
+
+        //validate input
+        if (customer == null || screening == null || bookables.isEmpty()) { return null; }
+        if (!customers.contains(customer)) { return null; }
+        if (!theaters.contains(screening.getTheater())) { return null; }
+        if (screening.hasStarted()) { return null; }
+
+        for (Bookable bookable : bookables) {
+            if (!screening.reserve(bookable)) { 
+                return null; 
+            }
+        }
+
+        //create ticket
+        for (Bookable bookable : bookables) {
+            Ticket ticket = new Ticket(ticketID++, bookable.getPrice(), TicketStatus.RESERVED, customer, screening, bookable);
+            customer.addTicket(ticket);
+            tickets.add(ticket);
+        }
+
+        return tickets;
+    }
+
+    //cancel the ticket and remove it from every list
+    public boolean cancelTicket(Ticket ticket) {
+        //validate input 
+        if (ticket == null) { return false; }
+        if (!customers.contains(ticket.getCustomer())) { return false; }
+        if (ticket.getScreening().hasStarted()) { return false; }
+        if (ticket.getTicketStatus() == TicketStatus.CANCELLED) { return false; }
+        
+        //cancel and remove ticket
+        ticket.updateStatus(TicketStatus.CANCELLED);
+        ticket.getScreening().cancel(ticket.getBookable());
+        ticket.getCustomer().removeTicket(ticket);
+
+        return true;
     }
 }
