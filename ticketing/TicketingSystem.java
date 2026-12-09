@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import javax.swing.*;
 
 import bookable.Bookable;
 import theater.*;
@@ -20,7 +21,9 @@ public class TicketingSystem {
     private int ticketID;
 
     public TicketingSystem() {
-
+        movies = new ArrayList<>();
+        theaters = new ArrayList<>();
+        customers = new ArrayList<>();
     }
 
     public Customer getCustomerByName(String name) {
@@ -74,7 +77,7 @@ public class TicketingSystem {
         return true;
     }
 
-    public boolean addMovie(String name, String genre, String rating, int runtime, LocalDate releaseDate) {
+    public boolean addMovie(String name, String genre, String rating, int runtime, LocalDate releaseDate, ImageIcon icon) {
         //validate input
         if (!validateInput(name) || !validateInput(genre) || !validateInput(rating)) { return false; }
 
@@ -106,7 +109,7 @@ public class TicketingSystem {
         }
 
         //create and add movie
-        Movie movie = new Movie(name, genre, movieRating, runtime, releaseDate);
+        Movie movie = new Movie(name, genre, movieRating, runtime, releaseDate, icon);
         movies.add(movie);
 
         return true;
@@ -189,6 +192,35 @@ public class TicketingSystem {
         return matches;
     }
 
+    public boolean checkMovieAgainstReleaseYear(Movie movie, String year) {
+        try {
+            if (movie.getReleaseDate().getYear() == Integer.parseInt(year)) {
+                return true;
+            }
+        }
+        catch (IllegalArgumentException e) {
+
+        }
+
+        return false;
+    }
+
+    public List<Movie> searchMovieByNameGenreReleaseYear(String query) {
+        List<Movie> matches = new ArrayList<>();
+
+        if (!validateInput(query)) { return matches; }
+
+        for (Movie movie : movies) {
+            if (movie.getName().toLowerCase().contains(query.toLowerCase())
+                    || movie.getGenre().toLowerCase().contains(query.toLowerCase())
+                    || checkMovieAgainstReleaseYear(movie, query)) {
+                matches.add(movie);
+            }
+        }
+
+        return matches;
+    }
+
     public List<Theater> searchTheaterByName(String name) {
         List<Theater> matches = new ArrayList<>();
 
@@ -210,6 +242,21 @@ public class TicketingSystem {
 
         for (Theater theater : theaters) {
             if (theater.getCity().toLowerCase().contains(city.toLowerCase())) {
+                matches.add(theater);
+            }
+        }
+
+        return matches;
+    }
+
+    public List<Theater> searchTheaterByNameCity(String query) {
+        List<Theater> matches = new ArrayList<>();
+
+        if (!validateInput(query)) { return matches; }
+
+        for (Theater theater : theaters) {
+            if (theater.getName().toLowerCase().contains(query.toLowerCase())
+                    || theater.getCity().toLowerCase().contains(query.toLowerCase())) {
                 matches.add(theater);
             }
         }
@@ -327,5 +374,17 @@ public class TicketingSystem {
         ticket.getCustomer().removeTicket(ticket);
 
         return true;
+    }
+
+    public List<Movie> getMovies() {
+        return movies;
+    }
+
+    public List<Theater> getTheaters() {
+        return theaters;
+    }
+
+    public List<Customer> getCustomers() {
+        return customers;
     }
 }

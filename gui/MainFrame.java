@@ -12,6 +12,7 @@ import ticketing.TicketingSystem;
 public class MainFrame extends JFrame{
     private final CardLayout cardLayout;
     private final JPanel cards;
+    private final SearchPanel searchPanel;
     private final AccountPanel accountPanel;
     private final TicketingSystem ticketingSystem;
 
@@ -28,9 +29,11 @@ public class MainFrame extends JFrame{
         cards = new JPanel(cardLayout);
 
         // Add pages
+        searchPanel = new SearchPanel(this);
         accountPanel = new AccountPanel(this);
 
         cards.add(tempSignInPage(), "sign-in");
+        cards.add(searchPanel, "search");
         cards.add(accountPanel, "account");
 
         add(cards);
@@ -52,7 +55,9 @@ public class MainFrame extends JFrame{
     public void signIn(Customer customer) {
         this.customer = customer;
         accountPanel.refresh();
-        showPage("account");
+        searchPanel.showAllMovies();
+        searchPanel.showAllTheaters();
+        showPage("search");
     }
 
     public void signOut() {
