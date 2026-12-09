@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 import theater.*;
 import ticketing.*;
@@ -20,17 +21,15 @@ public class SearchPanel extends JPanel {
                     "Action",
                     MovieRating.PG13,
                     142,
-                    new Date(),
-                    new ImageIcon("images/HungerGamesPoster.jpg")),
-    };
+                    LocalDate.of(2026, 12, 1),
+                    new ImageIcon("images/HungerGamesPoster.jpg"))};
 
     public static Theater[] testTheaters = {
             new IndoorTheater("Regal Cinema",
                     "Boston",
                     new ArrayList<>(),
                     new ArrayList<>(),
-                    new ArrayList<>())
-    };
+                    new ArrayList<>())};
 
     public SearchPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
