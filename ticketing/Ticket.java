@@ -29,16 +29,8 @@ public class Ticket {
     public Screening getScreening() { return screening; }
     public Bookable getBookable() { return bookable; }
 
-    public boolean cancelTicket() { 
-        if (status != TicketStatus.CANCELLED) {
-            status = TicketStatus.CANCELLED;
-            screening.cancel(bookable);
-            customer.removeTicket(this); 
-
-            return true;
-        }
-
-        return false; 
+    public void updateStatus(TicketStatus status) { 
+        this.status = status; 
     }
 
     public boolean isValid() {
