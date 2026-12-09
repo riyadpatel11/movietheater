@@ -55,6 +55,8 @@ public class MainFrame extends JFrame{
     public void signIn(Customer customer) {
         this.customer = customer;
         accountPanel.refresh();
+        searchPanel.showAllMovies();
+        searchPanel.showAllTheaters();
         showPage("search");
     }
 

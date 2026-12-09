@@ -16,32 +16,21 @@ public class SearchPanel extends JPanel {
     private final JPanel moviesPanel;
     private final JPanel theatersPanel;
 
-    public static Movie[] testMovies = {
-            new Movie("The Hunger Games",
-                    "Action",
-                    MovieRating.PG13,
-                    142,
-                    LocalDate.of(2026, 12, 1),
-                    new ImageIcon("images/HungerGamesPoster.jpg"))};
-
-    public static Theater[] testTheaters = {
-            new IndoorTheater("Regal Cinema",
-                    "Boston",
-                    new ArrayList<>(),
-                    new ArrayList<>(),
-                    new ArrayList<>())};
-
     public SearchPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
 
         setLayout(new BorderLayout(10, 20));
 
+        JButton homeButton = new JButton("Home");
         searchBar = new JTextField(null, 16);
         JButton searchButton = new JButton("Search");
+        JButton accountButton = new JButton("Account");
 
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 20));
+        searchPanel.add(homeButton);
         searchPanel.add(searchBar);
         searchPanel.add(searchButton);
+        searchPanel.add(accountButton);
 
         moviesPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 20));
         showAllMovies();
@@ -53,14 +42,19 @@ public class SearchPanel extends JPanel {
         add(moviesPanel, BorderLayout.CENTER);
         add(theatersPanel, BorderLayout.SOUTH);
 
+        HomeListener homel = new HomeListener();
         SearchListener searchl = new SearchListener();
+        AccountListener accountl = new AccountListener();
+
+        homeButton.addActionListener(homel);
         searchButton.addActionListener(searchl);
+        accountButton.addActionListener(accountl);
     }
 
     public void showAllMovies() {
         moviesPanel.removeAll();
 
-        for (Movie movie : testMovies) {
+        for (Movie movie : mainFrame.getTicketingSystem().getMovies()) {
             JButton movieButton = new JButton(movie.getName(), movie.getIcon());
             movieButton.setVerticalTextPosition(SwingConstants.BOTTOM);
             movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
@@ -77,7 +71,7 @@ public class SearchPanel extends JPanel {
     public void showAllTheaters() {
         theatersPanel.removeAll();
 
-        for (Theater theater : testTheaters) {
+        for (Theater theater : mainFrame.getTicketingSystem().getTheaters()) {
             JButton theaterButton = new JButton(theater.getName());
             theatersPanel.add(theaterButton);
 
@@ -92,16 +86,14 @@ public class SearchPanel extends JPanel {
     public void showSearchedMovies() {
         moviesPanel.removeAll();
 
-        for (Movie movie : testMovies) {
-            if (movie.getName().toLowerCase().contains(searchBar.getText().toLowerCase())) {
-                JButton movieButton = new JButton(movie.getName(), movie.getIcon());
-                movieButton.setVerticalTextPosition(SwingConstants.BOTTOM);
-                movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
-                moviesPanel.add(movieButton);
+        for (Movie movie : mainFrame.getTicketingSystem().searchMovieByNameGenreReleaseYear(searchBar.getText())) {
+            JButton movieButton = new JButton(movie.getName(), movie.getIcon());
+            movieButton.setVerticalTextPosition(SwingConstants.BOTTOM);
+            movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
+            moviesPanel.add(movieButton);
 
-                MovieListener moviel = new MovieListener();
-                movieButton.addActionListener(moviel);
-            }
+            MovieListener moviel = new MovieListener();
+            movieButton.addActionListener(moviel);
         }
 
         revalidate();
@@ -111,15 +103,12 @@ public class SearchPanel extends JPanel {
     public void showSearchedTheaters() {
         theatersPanel.removeAll();
 
-        for (Theater theater : testTheaters) {
-            if (theater.getName().toLowerCase().contains(searchBar.getText().toLowerCase())
-            || theater.getCity().toLowerCase().contains(searchBar.getText().toLowerCase())) {
-                JButton theaterButton = new JButton(theater.getName());
-                theatersPanel.add(theaterButton);
+        for (Theater theater : mainFrame.getTicketingSystem().searchTheaterByNameCity(searchBar.getText())) {
+            JButton theaterButton = new JButton(theater.getName());
+            theatersPanel.add(theaterButton);
 
-                TheaterListener theaterl = new TheaterListener();
-                theaterButton.addActionListener(theaterl);
-            }
+            TheaterListener theaterl = new TheaterListener();
+            theaterButton.addActionListener(theaterl);
         }
 
         revalidate();
@@ -128,13 +117,21 @@ public class SearchPanel extends JPanel {
 
     class MovieListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            System.out.println(((JButton) e.getSource()).getText());
+            System.out.println("This button should take you to the Booking page for "
+                    + ((JButton) e.getSource()).getText());
         }
     }
 
     class TheaterListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            System.out.println(((JButton) e.getSource()).getText());
+            System.out.println("This button should take you to the Booking(?) page for "
+                    + ((JButton) e.getSource()).getText());
+        }
+    }
+
+    class HomeListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("This button should take you to the Browse page");
         }
     }
 
@@ -148,6 +145,12 @@ public class SearchPanel extends JPanel {
                 showSearchedMovies();
                 showSearchedTheaters();
             }
+        }
+    }
+
+    class AccountListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            mainFrame.showPage("account");
         }
     }
 }
