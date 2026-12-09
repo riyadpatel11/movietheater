@@ -12,11 +12,6 @@ public class IndoorTheater extends Theater implements Concession {
         setSeats(seats);
     }
 
-    public IndoorTheater() {
-        super();
-        setSeats(new ArrayList<Seat>());
-    }
-
     public void setSeats(List<Seat> seats) {
         this.seats = seats;
     }

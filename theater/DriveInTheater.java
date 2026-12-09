@@ -13,11 +13,6 @@ public class DriveInTheater extends Theater implements Concession {
         setSpaces(spaces);
     }
 
-    public DriveInTheater() {
-        super();
-        setSpaces(new ArrayList<ParkingSpace>());
-    }
-
     public void setSpaces(List<ParkingSpace> spaces) {
         this.spaces = spaces;
     }

@@ -13,11 +13,6 @@ public class OutdoorTheater extends Theater implements Delivery {
         setAdmissions(admissions);
     }
 
-    public OutdoorTheater() {
-        super();
-        setAdmissions(new ArrayList<GeneralAdmission>());
-    }
-
     public void setAdmissions(List<GeneralAdmission> admissions) {
         this.admissions = admissions;
     }

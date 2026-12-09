@@ -121,9 +121,13 @@ public class ManageBookingsPanel extends JPanel {
 
         int choice = JOptionPane.showConfirmDialog(this, "Cancel ticket #" + ticket.getTicketID() + "?\n" + refundMessage, "Cancel Booking", JOptionPane.YES_NO_OPTION);
         if (choice == JOptionPane.YES_OPTION) {
-            // free the spot
-            ticket.cancelTicket();
-            JOptionPane.showMessageDialog(this, "Successfully cancelled the booking.");
+            // TicketingSystem cancels the ticket and frees up the spot
+            if (mainFrame.getTicketingSystem().cancelTicket(ticket)) {
+                JOptionPane.showMessageDialog(this, "Successfully cancelled the booking.");
+            } else {
+                JOptionPane.showMessageDialog(this, "This booking could not be cancelled.");
+            }
+
             refresh();
         }
     };
