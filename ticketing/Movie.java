@@ -1,16 +1,19 @@
 package ticketing;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 /*
- * 
+ * MARK: add comments
  */
 public class Movie {
     private final String name;
     private final String genre;
     private final MovieRating rating;
     private final int runtime;
-    private final Date releaseDate;
+    private final LocalDate releaseDate;
 
-    public Movie(String name, String genre, MovieRating rating, int runtime, Date releaseDate) {
+    public Movie(String name, String genre, MovieRating rating, int runtime, LocalDate releaseDate) {
         this.name = name;
         this.genre = genre;
         this.rating = rating;
@@ -23,5 +26,5 @@ public class Movie {
     public String getGenre()       { return genre; }
     public MovieRating getRating() { return rating; }
     public int getRuntime()        { return runtime; }
-    public Date getReleaseDate()   { return releaseDate; }
+    public LocalDate getReleaseDate()   { return releaseDate; }
 }
