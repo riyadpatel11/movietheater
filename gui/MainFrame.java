@@ -16,11 +16,12 @@ public class MainFrame extends JFrame{
 
     private final CardLayout cardLayout;
     private final JPanel cards;
-
+    private final SearchPanel searchPanel;
     private final AccountPanel accountPanel;
+    private final TicketingSystem ticketingSystem;
+
     private final SignInPanel signInPanel;
 
-    private final TicketingSystem ticketingSystem;
     private Customer customer;
 
     public MainFrame() {
@@ -34,12 +35,13 @@ public class MainFrame extends JFrame{
         cards = new JPanel(cardLayout);
 
         // Add pages
+        searchPanel = new SearchPanel(this);
         accountPanel = new AccountPanel(this);
         signInPanel = new SignInPanel(this);
 
-        // cards.add(tempSignInPage(), "sign-in");
-        cards.add(signInPanel, SIGN_IN);
-        cards.add(accountPanel, ACCOUNT);
+        cards.add(tempSignInPage(), "sign-in");
+        cards.add(searchPanel, "search");
+        cards.add(accountPanel, "account");
 
         add(cards);
         showPage(SIGN_IN);
@@ -60,20 +62,9 @@ public class MainFrame extends JFrame{
     public void signIn(Customer customer) throws IOException, ClassNotFoundException{
         this.customer = customer;
         accountPanel.refresh();
-        showPage(ACCOUNT);
-
-        FileOutputStream fos = new FileOutputStream("customer.txt");
-        ObjectOutputStream oos = new ObjectOutputStream(fos);
-        oos.writeObject(customer);
-
-        FileInputStream fis = new FileInputStream("customer.txt");
-        ObjectInputStream ois = new ObjectInputStream(fis);
-        Customer cs = (Customer)ois.readObject();
-
-        System.out.println(cs);
-
-        oos.close();
-        ois.close();
+        searchPanel.showAllMovies();
+        searchPanel.showAllTheaters();
+        showPage("search");
     }
 
     public void signOut() {
