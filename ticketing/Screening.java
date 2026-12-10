@@ -1,11 +1,12 @@
 package ticketing;
 
 import java.util.*;
+import java.io.Serializable;
 import java.time.*;
 import theater.*;
 import bookable.*;
 
-public class Screening {
+public class Screening implements Serializable {
     private List<Movie> movies;
     private Theater theater;
     private LocalDateTime showTime;

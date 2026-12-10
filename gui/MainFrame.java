@@ -2,34 +2,48 @@ package gui;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.io.*;
+import java.io.IOException;
 
 import javax.swing.*;
 
 import customer.Customer;
+import persistence.DataStore;
 import ticketing.TicketingSystem;
 
 // Main window of the map
 public class MainFrame extends JFrame{
-    private final static String ACCOUNT = "account";
-    private final static String SIGN_IN = "sign-in";
+    public final static String ACCOUNT = "account";
+    public final static String SIGN_IN = "sign-in";
+    public final static String SIGN_UP = "sign-up";
+    public final static String SEARCH = "search";
 
     private final CardLayout cardLayout;
     private final JPanel cards;
-    private final SearchPanel searchPanel;
-    private final AccountPanel accountPanel;
-    private final TicketingSystem ticketingSystem;
 
     private final SignInPanel signInPanel;
+    private final SignUpPanel signUpPanel;
+    private final SearchPanel searchPanel;
+    private final AccountPanel accountPanel;
 
+    private final TicketingSystem ticketingSystem;
     private Customer customer;
 
     public MainFrame() {
         super("Movie Theater");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1000, 800);
+        setLocationRelativeTo(null);
 
-        ticketingSystem = new TicketingSystem();
+        // load the ticketing system if a saved version exists
+        TicketingSystem loaded = DataStore.load();
+        if (loaded == null) {
+            loaded = new TicketingSystem();
+        }
+        ticketingSystem = loaded;
+        saveData();
+
+        // save everything when window is closed
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new CloseListener());
 
         cardLayout = new CardLayout();
         cards = new JPanel(cardLayout);
@@ -38,10 +52,12 @@ public class MainFrame extends JFrame{
         searchPanel = new SearchPanel(this);
         accountPanel = new AccountPanel(this);
         signInPanel = new SignInPanel(this);
+        signUpPanel = new SignUpPanel(this);
 
-        cards.add(tempSignInPage(), "sign-in");
-        cards.add(searchPanel, "search");
-        cards.add(accountPanel, "account");
+        cards.add(signInPanel, SIGN_IN);
+        cards.add(signUpPanel, SIGN_UP);
+        cards.add(searchPanel, SEARCH);
+        cards.add(accountPanel, ACCOUNT);
 
         add(cards);
         showPage(SIGN_IN);
@@ -59,36 +75,37 @@ public class MainFrame extends JFrame{
         return ticketingSystem;
     }
 
-    public void signIn(Customer customer) throws IOException, ClassNotFoundException{
+    public void signIn(Customer customer) {
         this.customer = customer;
         accountPanel.refresh();
         searchPanel.showAllMovies();
         searchPanel.showAllTheaters();
-        showPage("search");
+        showPage(SEARCH);
     }
 
     public void signOut() {
         customer = null;
-       showPage(SIGN_IN);
+        signInPanel.clear();
+        signUpPanel.clear();
+        showPage(SIGN_IN);
     }
 
-    // REPLACE
-    private JPanel tempSignInPage() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        JButton button = new JButton("Sign In");
-        button.addActionListener(new TempSignInListener());
-        panel.add(button);
-        return panel;
+    // helper fucntion that saves all data to file, uses DataLoader.save()
+    // pages call it after chnaging any data in the system
+    public void saveData() {
+        try {
+            DataStore.save(ticketingSystem);
+        } catch (IOException e) {
+            System.out.println("Could not save data " + e.getMessage());
+        }
     }
 
-    private class TempSignInListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            try{
-                signIn(new Customer("Daniel", "daniel@example.com", "password"));
-            } catch (Exception ex) {
-                System.out.println("Boom" + ex.getMessage());
-            }
-            
+    // saves all of data when window is closed
+    private class CloseListener extends WindowAdapter {
+        public void windowClosing(WindowEvent e) {
+            saveData();
+            dispose();
+            System.exit(0);
         }
     }
 }

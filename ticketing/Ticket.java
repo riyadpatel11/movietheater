@@ -1,9 +1,11 @@
 package ticketing;
 
+import java.io.Serializable;
+
 import bookable.*;
 import customer.Customer;
 
-public class Ticket {
+public class Ticket implements Serializable {
     private final int ticketID;
     private final double price;
     private TicketStatus status;

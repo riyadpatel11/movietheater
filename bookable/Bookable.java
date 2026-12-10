@@ -1,9 +1,12 @@
 package bookable;
+
+import java.io.Serializable;
+
 // Abstract class that represents anything a customer can book for a screening:
 // a seat in an inoor theater, parking spot at a drive-in theater or a general
 // admission spot at an outdoor theater.
 // Bookable holds what every bookable object has in common such as price
-public abstract class Bookable {
+public abstract class Bookable implements Serializable {
     private double price;
 
     // constructor to be called by subclasses
