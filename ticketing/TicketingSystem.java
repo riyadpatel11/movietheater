@@ -1,5 +1,6 @@
 package ticketing;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ import bookable.Bookable;
 import theater.*;
 import customer.*;
 
-public class TicketingSystem {
+public class TicketingSystem implements Serializable {
     private List<Movie> movies;
     private List<Theater> theaters;
     private List<Customer> customers;

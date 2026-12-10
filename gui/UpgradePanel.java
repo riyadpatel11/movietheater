@@ -80,6 +80,7 @@ public class UpgradePanel extends JPanel{
         int choice = JOptionPane.showConfirmDialog(this, "Upgrade to preferred for $" + PreferredService.UPGRADE_PRICE + "?", "Upgrade", JOptionPane.YES_NO_OPTION);
         if (choice == JOptionPane.YES_OPTION) {
             mainFrame.getCustomer().upgradeToPreferred();
+            mainFrame.saveData();
             JOptionPane.showMessageDialog(this, "Welcome to Preferred membership!");
             accountPanel.refresh();
         }

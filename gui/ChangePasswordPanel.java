@@ -78,12 +78,13 @@ public class ChangePasswordPanel extends JPanel{
         } else if (!newPassword.equals(repeatPassword)) {
             showError("New passwords do not match.");
         } else if (!Customer.isValidPassword(newPassword)) {
-            showError("New password must be at least " + Customer.MIN_PASSWORD_LENGTH + " with no spaces.");
+            showError("New password must be at least " + Customer.MIN_PASSWORD_LENGTH + " characters with no spaces.");
         } else if (newPassword.equals(currentPassword)) {
             showError("New password must be different from the current one.");
         } else {
             int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to change your password?", "Change Password", JOptionPane.YES_NO_OPTION);
             if (choice == JOptionPane.YES_OPTION && customer.changePassword(currentPassword, newPassword)) {
+                mainFrame.saveData();
                 JOptionPane.showMessageDialog(this, "Successfully changed password.");
                 refresh();
             }

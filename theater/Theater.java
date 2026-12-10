@@ -1,10 +1,11 @@
 package theater;
 
+import java.io.Serializable;
 import java.util.*;
 import ticketing.*;
 import bookable.*;
 
-public abstract class Theater {
+public abstract class Theater implements Serializable {
     private final String name;
     private final String city;
     private List<Screening> screenings;

@@ -1,12 +1,13 @@
 package ticketing;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import javax.swing.*;
 
 /*
  * MARK: add comments
  */
-public class Movie {
+public class Movie implements Serializable {
     private final String name;
     private final String genre;
     private final MovieRating rating;

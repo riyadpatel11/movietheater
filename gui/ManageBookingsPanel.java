@@ -123,6 +123,7 @@ public class ManageBookingsPanel extends JPanel {
         if (choice == JOptionPane.YES_OPTION) {
             // TicketingSystem cancels the ticket and frees up the spot
             if (mainFrame.getTicketingSystem().cancelTicket(ticket)) {
+                mainFrame.saveData();
                 JOptionPane.showMessageDialog(this, "Successfully cancelled the booking.");
             } else {
                 JOptionPane.showMessageDialog(this, "This booking could not be cancelled.");

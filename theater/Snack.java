@@ -1,5 +1,8 @@
 package theater;
-public class Snack {
+
+import java.io.Serializable;
+
+public class Snack implements Serializable {
     private String name;
     private double price;
 

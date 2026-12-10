@@ -1,6 +1,7 @@
 package customer;
 
 import java.util.List;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -9,7 +10,7 @@ import ticketing.Ticket;
 
 // Represent a user of our online booking system. Has a name and an email
 // Customer can upgrade to preferred status to receive access to more benefits
-public class Customer {
+public class Customer implements Serializable {
     public static final int MIN_PASSWORD_LENGTH = 8;
 
     private String name;
@@ -123,7 +124,7 @@ public class Customer {
     }
 
     // basic email check taht uses a rgex expression to determine if a valid email is entered
-    private static boolean isValidEmail(String email) {
+    public static boolean isValidEmail(String email) {
         return email != null && email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
     }
 
