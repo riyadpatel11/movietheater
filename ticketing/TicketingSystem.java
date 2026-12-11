@@ -78,14 +78,14 @@ public class TicketingSystem implements Serializable {
         return true;
     }
 
-    public boolean addMovie(String name, String genre, String rating, int runtime, LocalDate releaseDate, ImageIcon icon) {
+    public Movie addMovie(String name, String genre, String rating, int runtime, LocalDate releaseDate, String imagePath) {
         //validate input
-        if (!validateInput(name) || !validateInput(genre) || !validateInput(rating)) { return false; }
+        if (!validateInput(name) || !validateInput(genre) || !validateInput(rating)) { return null; }
 
         //check movie doesn't already exist
         for (Movie movie : movies) {
             if (movie.getName().equalsIgnoreCase(name)) { 
-                return false; 
+                return null; 
             }
         }
 
@@ -106,30 +106,30 @@ public class TicketingSystem implements Serializable {
                 movieRating = MovieRating.R;
                 break;
             default:
-                return false;
+                return null;
         }
 
         //create and add movie
-        Movie movie = new Movie(name, genre, movieRating, runtime, releaseDate, icon);
+        Movie movie = new Movie(name, genre, movieRating, runtime, releaseDate, imagePath);
         movies.add(movie);
 
-        return true;
+        return movie;
     }
 
-    public boolean addTheater(Theater theater) {
+    public Theater addTheater(Theater theater) {
         //validate input
-        if (theater == null) { return false; }
+        if (theater == null) { return null; }
 
         //check theater doesn't already exist
         for (Theater t : theaters) {
             if (theater.getName().equalsIgnoreCase(t.getName()) && theater.getCity().equalsIgnoreCase(t.getCity())) { 
-                return false; 
+                return null; 
             }
         }
 
         //add theater
         theaters.add(theater);
-        return true;
+        return theater;
     }
 
     //screenings belong to theater but they can be created here

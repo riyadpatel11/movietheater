@@ -13,15 +13,15 @@ public class Movie implements Serializable {
     private final MovieRating rating;
     private final int runtime;
     private final LocalDate releaseDate;
-    private final ImageIcon icon;
+    private final String imagePath;
 
-    public Movie(String name, String genre, MovieRating rating, int runtime, LocalDate releaseDate, ImageIcon icon) {
+    public Movie(String name, String genre, MovieRating rating, int runtime, LocalDate releaseDate, String imagePath) {
         this.name = name;
         this.genre = genre;
         this.rating = rating;
         this.runtime = runtime;
         this.releaseDate = releaseDate;
-        this.icon = icon;
+        this.imagePath = imagePath;
     }
 
     //getters
@@ -30,5 +30,5 @@ public class Movie implements Serializable {
     public MovieRating getRating() { return rating; }
     public int getRuntime()        { return runtime; }
     public LocalDate getReleaseDate()   { return releaseDate; }
-    public ImageIcon getIcon()     { return icon; }
+    public ImageIcon getIcon()     { return new ImageIcon(imagePath); }
 }
