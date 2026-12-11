@@ -25,6 +25,7 @@ public abstract class Theater implements Serializable {
     public boolean addScreening(Screening screening) {
         //validate input
         if (screening == null) { return false; }
+        if (requiresDoubleFeature() && !screening.isMultiFeature()) { return false; }
 
         //check for overlap
         for (Screening existing : screenings) {
@@ -58,4 +59,9 @@ public abstract class Theater implements Serializable {
     }
 
     public abstract List<Bookable> getSpots();
+
+    // true if all screenings must be a double feature
+    public boolean requiresDoubleFeature() {
+        return false;
+    }
 }

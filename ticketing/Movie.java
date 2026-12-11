@@ -30,5 +30,5 @@ public class Movie implements Serializable {
     public MovieRating getRating() { return rating; }
     public int getRuntime()        { return runtime; }
     public LocalDate getReleaseDate()   { return releaseDate; }
-    public ImageIcon getIcon()     { return new ImageIcon(imagePath); }
+    public ImageIcon getIcon()     { if (imagePath == null) {return null;} return new ImageIcon(imagePath); }
 }
