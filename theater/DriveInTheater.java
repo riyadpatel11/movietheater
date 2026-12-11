@@ -25,4 +25,8 @@ public class DriveInTheater extends Theater implements Concession {
         // WIP, will consult group
         return new ArrayList<Snack>();
     }
+
+    public boolean requiresDoubleFeature() {
+        return true;
+    }
 }

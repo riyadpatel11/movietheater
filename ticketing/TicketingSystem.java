@@ -8,7 +8,6 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.*;
 
 import bookable.Bookable;
 import theater.*;
@@ -105,6 +104,9 @@ public class TicketingSystem implements Serializable {
             case "R":
                 movieRating = MovieRating.R;
                 break;
+            case "NR":
+                movieRating = MovieRating.NR;
+                break;
             default:
                 return null;
         }
@@ -141,9 +143,22 @@ public class TicketingSystem implements Serializable {
 
         //add screening to theater
         Screening screening = new Screening(movie, theater, showTime);
-        theater.addScreening(screening);
         
-        return true;
+        return theater.addScreening(screening);
+    }
+
+    public boolean scheduleDoubleFeature(Movie first, Movie second, Theater theater, LocalDateTime showTime) {
+        //validate input
+        if (first == null || second == null || first == second) { return false; }
+        if (theater == null || showTime == null) { return false; }
+        if (showTime.isBefore(LocalDateTime.now())) { return false; }
+        if (!theaters.contains(theater)) { return false; }
+
+        //add screening to theater
+        Screening screening = new Screening(first, theater, showTime);
+        screening.addMovie(second);
+        
+        return theater.addScreening(screening);
     }
 
     /* Search Methods/

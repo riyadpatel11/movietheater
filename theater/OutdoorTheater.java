@@ -25,4 +25,8 @@ public class OutdoorTheater extends Theater implements Delivery {
         // WIP, will consult group
         return new ArrayList<Snack>();
     }
+
+    public boolean requiresDoubleFeature() {
+        return true;
+    }
 }
