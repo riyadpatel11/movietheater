@@ -1,3 +1,3 @@
 package ticketing;
 
-public enum MovieRating { G, PG, PG13, R }
+public enum MovieRating { G, PG, PG13, R, NR}
