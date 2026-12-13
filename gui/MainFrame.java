@@ -7,8 +7,11 @@ import java.io.IOException;
 import javax.swing.*;
 
 import customer.Customer;
+import ticketing.*;
+import bookable.*;
+import java.util.List;
+
 import persistence.DataStore;
-import ticketing.TicketingSystem;
 
 // Main window of the map
 public class MainFrame extends JFrame{
@@ -16,6 +19,10 @@ public class MainFrame extends JFrame{
     public final static String SIGN_IN = "sign-in";
     public final static String SIGN_UP = "sign-up";
     public final static String SEARCH = "search";
+    public final static String BROWSE = "browse";
+    public final static String SCREENINGS = "screenings";
+    public final static String MAKEBOOKING = "makebooking";
+    public final static String SNACKS = "snacks";
 
     private final CardLayout cardLayout;
     private final JPanel cards;
@@ -24,6 +31,10 @@ public class MainFrame extends JFrame{
     private final SignUpPanel signUpPanel;
     private final SearchPanel searchPanel;
     private final AccountPanel accountPanel;
+    private final BrowsePanel browsePanel;
+    private final ScreeningsPanel screeningsPanel;
+    private final MakeBookingPanel makeBookingPanel;
+    private final SnacksPanel snacksPanel;
 
     private final TicketingSystem ticketingSystem;
     private Customer customer;
@@ -53,11 +64,19 @@ public class MainFrame extends JFrame{
         accountPanel = new AccountPanel(this);
         signInPanel = new SignInPanel(this);
         signUpPanel = new SignUpPanel(this);
+        browsePanel = new BrowsePanel(this);
+        screeningsPanel = new ScreeningsPanel(this);
+        makeBookingPanel = new MakeBookingPanel(this);
+        snacksPanel = new SnacksPanel(this);
 
         cards.add(signInPanel, SIGN_IN);
         cards.add(signUpPanel, SIGN_UP);
         cards.add(searchPanel, SEARCH);
         cards.add(accountPanel, ACCOUNT);
+        cards.add(browsePanel, BROWSE);
+        cards.add(screeningsPanel, SCREENINGS);
+        cards.add(makeBookingPanel, MAKEBOOKING);
+        cards.add(snacksPanel, SNACKS);
 
         add(cards);
         showPage(SIGN_IN);
@@ -77,10 +96,8 @@ public class MainFrame extends JFrame{
 
     public void signIn(Customer customer) {
         this.customer = customer;
-        accountPanel.refresh();
-        searchPanel.showAllMovies();
-        searchPanel.showAllTheaters();
-        showPage(SEARCH);
+        browsePanel.refresh();
+        showPage(BROWSE);
     }
 
     public void signOut() {
@@ -88,6 +105,20 @@ public class MainFrame extends JFrame{
         signInPanel.clear();
         signUpPanel.clear();
         showPage(SIGN_IN);
+    }
+
+    public void screenings(Movie movie) {
+        screeningsPanel.refresh(movie);
+        showPage(SCREENINGS);
+    }
+
+    public void booking(Screening screening) {
+        makeBookingPanel.refresh(screening);
+        showPage(MAKEBOOKING);
+    }
+
+    public void snacks(Screening screening, List<Bookable> bookable) {
+        showPage(BROWSE); //MARK: UPDATE
     }
 
     // helper fucntion that saves all data to file, uses DataLoader.save()

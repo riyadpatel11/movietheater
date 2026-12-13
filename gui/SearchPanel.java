@@ -129,7 +129,7 @@ public class SearchPanel extends JPanel {
 
     class HomeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            System.out.println("This button should take you to the Browse page");
+            mainFrame.showPage(MainFrame.BROWSE);
         }
     }
 

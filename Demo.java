@@ -56,7 +56,7 @@ public class Demo {
             "PG13",
             158,
             LocalDate.of(2026, 11, 20),
-            "images/SunriseOnTheReaping.jpg"
+            "images/SunriseOnTheReaping.jpeg"
         );
 
         //home alone
@@ -76,7 +76,7 @@ public class Demo {
             "NR",
             165,
             LocalDate.of(2026, 12, 18),
-            "images/DoomsdayPoster.jpg"
+            "images/DoomsdayPoster.jpeg"
         );
 
         Movie polarExpress = system.addMovie(
@@ -94,7 +94,7 @@ public class Demo {
             "R",
             118,
             LocalDate.of(2026, 11, 6),
-            "images/WildHorseNinePoster.jpg"
+            "images/WildHorseNinePoster.jpeg"
         );
 
         /*** THEATERS ***/
