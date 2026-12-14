@@ -90,7 +90,7 @@ public class Customer implements Serializable {
         return password.equals(attempt);
     }
 
-    // chnages and returns true if correct current was given and new password is valid
+    // changes and returns true if correct current was given and new password is valid
     public boolean changePassword(String currentPassword, String newPassword) {
         if (!checkPassword(currentPassword) || !isValidPassword(newPassword)) {
             return false;
@@ -123,7 +123,7 @@ public class Customer implements Serializable {
         return name.trim();
     }
 
-    // basic email check taht uses a rgex expression to determine if a valid email is entered
+    // basic email check that uses a regex expression to determine if a valid email is entered
     public static boolean isValidEmail(String email) {
         return email != null && email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
     }

@@ -129,6 +129,12 @@ public class SearchPanel extends JPanel {
         repaint();
     }
 
+    public void refresh() {
+        searchBar.setText("");
+        showAllMovies();
+        showAllTheaters();
+    }
+
     class MovieListener implements ActionListener {
         private final Movie movie;
 
@@ -156,15 +162,14 @@ public class SearchPanel extends JPanel {
 
     class HomeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.showPage(MainFrame.BROWSE);
+            mainFrame.browse();
         }
     }
 
     class SearchListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             if (searchBar.getText().isEmpty()) {
-                showAllMovies();
-                showAllTheaters();
+                refresh();
             }
             else {
                 showSearchedMovies();

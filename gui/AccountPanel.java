@@ -99,7 +99,7 @@ public class AccountPanel extends JPanel{
     }
 
 
-    // Listner used for Sign Out button
+    // Listener used for Sign Out button
     private class SignOutListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             signOut();
@@ -108,7 +108,7 @@ public class AccountPanel extends JPanel{
 
     private class HomeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.signIn(mainFrame.getCustomer());
+            mainFrame.browse();
         }
     }
 }

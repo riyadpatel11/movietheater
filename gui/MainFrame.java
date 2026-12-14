@@ -96,8 +96,7 @@ public class MainFrame extends JFrame{
 
     public void signIn(Customer customer) {
         this.customer = customer;
-        browsePanel.refresh();
-        showPage(BROWSE);
+        browse();
     }
 
     public void signOut() {
@@ -105,6 +104,16 @@ public class MainFrame extends JFrame{
         signInPanel.clear();
         signUpPanel.clear();
         showPage(SIGN_IN);
+    }
+
+    public void browse() {
+        browsePanel.refresh();
+        showPage(BROWSE);
+    }
+
+    public void search() {
+        searchPanel.refresh();
+        showPage(SEARCH);
     }
 
     public void screenings(Movie movie) {
@@ -126,8 +135,8 @@ public class MainFrame extends JFrame{
         showPage(BROWSE); //MARK: UPDATE
     }
 
-    // helper fucntion that saves all data to file, uses DataLoader.save()
-    // pages call it after chnaging any data in the system
+    // helper function that saves all data to file, uses DataLoader.save()
+    // pages call it after changing any data in the system
     public void saveData() {
         try {
             DataStore.save(ticketingSystem);

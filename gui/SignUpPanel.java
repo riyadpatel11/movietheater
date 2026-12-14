@@ -65,7 +65,7 @@ public class SignUpPanel extends JPanel {
         bottom.add(hint, BorderLayout.NORTH);
         bottom.add(footer, BorderLayout.CENTER);
 
-        // stack everything togethr
+        // stack everything together
         JPanel content = new JPanel(new BorderLayout(10,10));
         content.add(title, BorderLayout.NORTH);
         content.add(form, BorderLayout.CENTER);

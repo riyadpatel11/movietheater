@@ -83,7 +83,7 @@ public class ManageBookingsPanel extends JPanel {
         }
     }
 
-    // helepr emthod to get movies shown in screening
+    // helper method to get movies shown in screening
     private String getMovieNames(Screening screening) {
         String names = "";
         for (Movie movie: screening.getMovies()) {
@@ -133,7 +133,7 @@ public class ManageBookingsPanel extends JPanel {
         }
     };
 
-    // Listner used for cancel button
+    // Listener used for cancel button
     private class CancelListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             cancelBooking();

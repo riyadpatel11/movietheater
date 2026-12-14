@@ -281,7 +281,7 @@ public class TicketingSystem implements Serializable {
     }
 
     /* Query Methods
-     * These metods are used when a user is navigating from the search page or navigating
+     * These methods are used when a user is navigating from the search page or navigating
      * from a movie/theater. They query the lists for the requested value and return the
      * available ones. A movie is available if the screening hasn't already passed.
      */

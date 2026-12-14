@@ -9,18 +9,18 @@ public class LuxurySeat extends Seat {
     private static final List<String> AMENITIES = Arrays.asList("Padded seat with a recliner", "In-seat food and drink ordering",
         "Complimentary snack", "Extra legroom");
 
-    // cosntructor that uses default price
+    // constructor that uses default price
     public LuxurySeat(char row, int number) {
         this(row, number, DEFAULT_PRICE);
     }
 
-    // cosntructor with custom price
+    // constructor with custom price
     public LuxurySeat(char row, int number, double price) {
         super(row, number, price);
     }
 
     //
-    // Overriden abstract Seat methods
+    // Overridden abstract Seat methods
     //
 
     public String getCategory() {

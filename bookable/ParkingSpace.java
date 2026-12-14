@@ -27,7 +27,7 @@ public class ParkingSpace extends Bookable {
         return number;
     }
 
-    // Overriden abstract methods
+    // Overridden abstract methods
 
     public String getId() {
         return "P" + number;

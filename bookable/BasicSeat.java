@@ -8,18 +8,18 @@ public class BasicSeat extends Seat {
 
     private static final List<String> AMENITIES = Arrays.asList("Standard seat", "Cup holder");
 
-    // cosntructor that uses default price
+    // constructor that uses default price
     public BasicSeat(char row, int number) {
         this(row, number, DEFAULT_PRICE);
     }
 
-    // cosntructor with custom price
+    // constructor with custom price
     public BasicSeat(char row, int number, double price) {
         super(row, number, price);
     }
 
     //
-    // Overriden abstract Seat methods
+    // Overridden abstract Seat methods
     //
 
     public String getCategory() {
