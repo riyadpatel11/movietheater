@@ -72,6 +72,8 @@ public class AccountPanel extends JPanel{
         footer.add(homeButton);
         footer.add(signOutButton);
         add(footer, BorderLayout.SOUTH);
+
+        refresh();
     }
 
     public void refresh() {

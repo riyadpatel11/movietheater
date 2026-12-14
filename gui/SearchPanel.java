@@ -175,7 +175,7 @@ public class SearchPanel extends JPanel {
 
     class AccountListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.showPage("account");
+            mainFrame.account();
         }
     }
 }

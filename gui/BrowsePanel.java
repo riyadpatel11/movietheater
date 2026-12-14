@@ -27,7 +27,7 @@ public class BrowsePanel extends JPanel {
         JButton searchButton = new JButton("Search");
         JButton accountButton = new JButton("Account");
         searchButton.addActionListener(e -> mainFrame.showPage(MainFrame.SEARCH));
-        accountButton.addActionListener(e -> mainFrame.showPage(MainFrame.ACCOUNT));
+        accountButton.addActionListener(e -> mainFrame.account());
         
         header.add(new JLabel("Browse Movies"));
         header.add(searchButton, BorderLayout.EAST);

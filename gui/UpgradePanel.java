@@ -61,6 +61,7 @@ public class UpgradePanel extends JPanel{
     }
 
     public void refresh() {
+        
         Customer customer = mainFrame.getCustomer();
         if (customer == null) {
             return;

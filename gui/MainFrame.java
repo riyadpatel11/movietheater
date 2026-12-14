@@ -117,6 +117,11 @@ public class MainFrame extends JFrame{
         showPage(MAKEBOOKING);
     }
 
+    public void account() {
+        accountPanel.refresh();
+        showPage(ACCOUNT);
+    }
+
     public void snacks(Screening screening, List<Bookable> bookable) {
         showPage(BROWSE); //MARK: UPDATE
     }
