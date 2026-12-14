@@ -60,16 +60,16 @@ public class AccountPanel extends JPanel{
         add(tabs, BorderLayout.CENTER);
 
         // back and sign out button
-        JButton backButton = new JButton("Back to Movies");
-        BackListener backListener = new BackListener();
-        backButton.addActionListener(backListener);
+        JButton homeButton = new JButton("Home");
+        HomeListener homeListener = new HomeListener();
+        homeButton.addActionListener(homeListener);
 
         JButton signOutButton = new JButton("Sign Out");
         SignOutListener signOutListener = new SignOutListener();
         signOutButton.addActionListener(signOutListener);
 
         JPanel footer = new JPanel(new FlowLayout());
-        footer.add(backButton);
+        footer.add(homeButton);
         footer.add(signOutButton);
         add(footer, BorderLayout.SOUTH);
     }
@@ -104,9 +104,9 @@ public class AccountPanel extends JPanel{
         }
     }
 
-    private class BackListener implements ActionListener {
+    private class HomeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.showPage(MainFrame.SEARCH);
+            mainFrame.showPage(MainFrame.BROWSE);
         }
     }
 }
