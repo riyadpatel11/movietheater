@@ -22,6 +22,7 @@ public class MainFrame extends JFrame{
     public final static String BROWSE = "browse";
     public final static String SCREENINGS = "screenings";
     public final static String MAKEBOOKING = "makebooking";
+    public final static String CONFIRMATION = "confirmation";
     public final static String SNACKS = "snacks";
 
     private final CardLayout cardLayout;
@@ -34,6 +35,7 @@ public class MainFrame extends JFrame{
     private final BrowsePanel browsePanel;
     private final ScreeningsPanel screeningsPanel;
     private final MakeBookingPanel makeBookingPanel;
+    private final ConfirmationPanel confirmationPanel;
     private final SnacksPanel snacksPanel;
 
     private final TicketingSystem ticketingSystem;
@@ -67,6 +69,7 @@ public class MainFrame extends JFrame{
         browsePanel = new BrowsePanel(this);
         screeningsPanel = new ScreeningsPanel(this);
         makeBookingPanel = new MakeBookingPanel(this);
+        confirmationPanel = new ConfirmationPanel(this);
         snacksPanel = new SnacksPanel(this);
 
         cards.add(signInPanel, SIGN_IN);
@@ -76,6 +79,7 @@ public class MainFrame extends JFrame{
         cards.add(browsePanel, BROWSE);
         cards.add(screeningsPanel, SCREENINGS);
         cards.add(makeBookingPanel, MAKEBOOKING);
+        cards.add(confirmationPanel, CONFIRMATION);
         cards.add(snacksPanel, SNACKS);
 
         add(cards);
@@ -129,6 +133,11 @@ public class MainFrame extends JFrame{
     public void account() {
         accountPanel.refresh();
         showPage(ACCOUNT);
+    }
+
+    public void confirmation(Screening screening, List<Ticket> tickets) {
+        confirmationPanel.refresh(screening, tickets);
+        showPage(CONFIRMATION);
     }
 
     public void snacks(Screening screening, List<Bookable> bookable) {

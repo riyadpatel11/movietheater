@@ -130,10 +130,14 @@ public class MakeBookingPanel extends JPanel {
         nextButton.setEnabled(!selectedSeats.isEmpty());
     }
     
-    //navigate to the snacks page
+    //navigate to the confirmation page
     private class MakeBookingListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.snacks(screening, new ArrayList<>(selectedSeats));
+            List<Ticket> tickets = mainFrame.getTicketingSystem().bookGroupTickets(mainFrame.getCustomer(), screening,
+                    new ArrayList<>(selectedSeats));
+
+            mainFrame.saveData();
+            mainFrame.confirmation(screening, tickets);
         }
     }
 }
