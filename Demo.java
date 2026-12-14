@@ -35,7 +35,7 @@ public class Demo {
             "Action", 
             "PG13", 
             142,
-            LocalDate.of(2026, 12, 1),
+            LocalDate.of(2012, 3, 23),
             "images/HungerGamesPoster.jpg"
         );
 
