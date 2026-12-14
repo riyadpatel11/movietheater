@@ -108,7 +108,7 @@ public class AccountPanel extends JPanel{
 
     private class HomeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            mainFrame.showPage(MainFrame.BROWSE);
+            mainFrame.signIn(mainFrame.getCustomer());
         }
     }
 }
