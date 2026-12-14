@@ -41,7 +41,7 @@ public class MakeBookingPanel extends JPanel {
         nextButton = new JButton("Next");
         
         backButton.addActionListener(e -> mainFrame.showPage(MainFrame.SCREENINGS));
-        homeButton.addActionListener(e -> mainFrame.showPage(MainFrame.BROWSE));
+        homeButton.addActionListener(e -> mainFrame.browse());
         nextButton.addActionListener(new MakeBookingListener());
 
         //create the seat counters to display in the header
@@ -75,7 +75,7 @@ public class MakeBookingPanel extends JPanel {
         List<Bookable> allSeats = screening.getTheater().getSpots();
         List<Bookable> availableSeats = screening.getAvailableBookables();
 
-        //seats are displayed in a grdi that's color coded based on availability
+        //seats are displayed in a grid that's color coded based on availability
         int columns = 8;
         seatsPanel.setLayout(new GridLayout(0, columns, 8, 8));
 
@@ -98,6 +98,9 @@ public class MakeBookingPanel extends JPanel {
             seatButton.setToolTipText(seat.toString()); //shows price when you hover over a seat
             seatsPanel.add(seatButton);
         }
+
+        availableLabel.setText("Available: " + screening.getAvailableCount() + " / " + screening.getTheater().getSpots().size());
+        selectedLabel.setText("Selected: " + selectedSeats.size() + " | Remaining selection capacity: " + (screening.getAvailableCount() - selectedSeats.size()));
     }
 
     private void toggleSeat(Bookable seat, JButton seatButton) {

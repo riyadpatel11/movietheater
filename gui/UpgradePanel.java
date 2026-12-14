@@ -72,7 +72,7 @@ public class UpgradePanel extends JPanel{
             statusLabel.setText("You are a Preferred member.");
         } else {
             upgradeButton.setVisible(true);
-            statusLabel.setText("You are a Basic member. Upgrade to unlcok discounts and free cancellation policy.");
+            statusLabel.setText("You are a Basic member. Upgrade to unlock discounts and free cancellation policy.");
         }
 
     }
@@ -87,7 +87,7 @@ public class UpgradePanel extends JPanel{
         }
     }
 
-    // Listner used for Upgrade button
+    // Listener used for Upgrade button
     private class UpgradeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             upgrade();

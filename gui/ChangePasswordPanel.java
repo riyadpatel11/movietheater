@@ -6,7 +6,7 @@ import java.awt.event.*;
 
 import customer.Customer;
 
-// Chnage password tab in AccountPanel
+// Change password tab in AccountPanel
 public class ChangePasswordPanel extends JPanel{
     private MainFrame mainFrame;
 
@@ -47,7 +47,7 @@ public class ChangePasswordPanel extends JPanel{
         JPanel footer = new JPanel(new FlowLayout());
         footer.add(changeButton);
 
-        // stack everything togethr
+        // stack everything together
         JPanel content = new JPanel(new BorderLayout(10,10));
         content.add(form, BorderLayout.NORTH);
         content.add(hint, BorderLayout.CENTER);
@@ -96,7 +96,7 @@ public class ChangePasswordPanel extends JPanel{
         JOptionPane.showMessageDialog(this, message, "Change Password", JOptionPane.ERROR_MESSAGE);
     }
 
-    // Listner used for Chnage password button
+    // Listener used for Change password button
     private class ChangeListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             change();

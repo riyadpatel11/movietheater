@@ -2,8 +2,8 @@ package bookable;
 import java.util.List;
 
 // A seat in an indoor theater represented by a letter row and seat number.
-// Abstarct class since every seat belongs to one of three categories:
-// basic, enahnced and luxury. They have different prices and services.
+// Abstract class since every seat belongs to one of three categories:
+// basic, enhanced and luxury. They have different prices and services.
 // All three have their own dedicated classes that extend Seat. Extends Bookable.
 public abstract class Seat extends Bookable {
     private final char row;
@@ -35,7 +35,7 @@ public abstract class Seat extends Bookable {
         return number;
     }
 
-     // Overriden abstract methods from Bookable
+     // Overridden abstract methods from Bookable
 
     public String getId() {
         return "" + row + number;

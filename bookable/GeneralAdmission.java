@@ -26,7 +26,7 @@ public class GeneralAdmission extends Bookable {
         return number;
     }
 
-    // Overriden abstract methods
+    // Overridden abstract methods
 
     public String getId() {
         return "GA" + number;

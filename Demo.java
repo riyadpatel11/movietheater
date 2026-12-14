@@ -12,7 +12,7 @@ import java.util.List;
 
 // Starts the app, called by Main
 // The first time it runs it creates a new TicketingSystem with sample data.
-// After that, all data gets saved and laoded upon restarting the app
+// After that, all data gets saved and loaded upon restarting the app
 public class Demo {
     public static void play() {
         MainFrame mainFrame = new MainFrame();
@@ -214,7 +214,7 @@ public class Demo {
     }
 
 
-    // helepr method to add customers
+    // helper method to add customers
     private static void addSampleCustomer(TicketingSystem system, String name, String email, Screening screening,
         Bookable seat, Screening doubleFeature, Bookable parkingSpace) {
 
@@ -241,7 +241,7 @@ public class Demo {
         return null;
     }
 
-    // helepr method to create a concession menu for a theater
+    // helper method to create a concession menu for a theater
     private static List<Snack> createConcessionMenu() {
         List<Snack> menu = new ArrayList<>();
         menu.add(new Snack("Small Popcorn", 6.00));
@@ -266,7 +266,7 @@ public class Demo {
        return menu;
     }
 
-    // Helper methods to create Bookable spots for theatrs
+    // Helper methods to create Bookable spots for theaters
 
     // Takes number of rows and number of seats in a row
     // Last row is all Luxury seats, 2 rows before it are Enhanced, rest - Basic

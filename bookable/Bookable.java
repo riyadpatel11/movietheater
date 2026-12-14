@@ -3,7 +3,7 @@ package bookable;
 import java.io.Serializable;
 
 // Abstract class that represents anything a customer can book for a screening:
-// a seat in an inoor theater, parking spot at a drive-in theater or a general
+// a seat in an indoor theater, parking spot at a drive-in theater or a general
 // admission spot at an outdoor theater.
 // Bookable holds what every bookable object has in common such as price
 public abstract class Bookable implements Serializable {
@@ -36,7 +36,7 @@ public abstract class Bookable implements Serializable {
     // Id of object within its theater
     public abstract String getId();
 
-    // Readbale name given to the GUI
+    // Readable name given to the GUI
     public abstract String getLabel();
 
 }

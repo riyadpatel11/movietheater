@@ -32,7 +32,7 @@ public class ScreeningsPanel extends JPanel {
         //NORTH: header
         JPanel header = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton homeButton = new JButton("Home");
-        homeButton.addActionListener(e -> mainFrame.showPage(MainFrame.BROWSE));
+        homeButton.addActionListener(e -> mainFrame.browse());
 
         movieTitle = new JLabel();
 
