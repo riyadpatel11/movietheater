@@ -1,8 +1,9 @@
 package theater;
 
 import java.util.*;
-import ticketing.*;
+
 import bookable.*;
+import ticketing.*;
 
 public class IndoorTheater extends Theater implements Concession {
     private List<Seat> seats;
@@ -20,8 +21,7 @@ public class IndoorTheater extends Theater implements Concession {
         return new ArrayList<Bookable>(seats);
     }
 
-    public List<Snack> buyItems() {
-        // WIP, will consult group
-        return new ArrayList<Snack>();
+    public double buySnacks(List<Snack> snacks) {
+        return orderConcessions(snacks);
     }
 }

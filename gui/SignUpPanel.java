@@ -1,12 +1,11 @@
 package gui;
 
+import java.awt.event.*;
+import java.awt.*;
 import javax.swing.*;
 
 import customer.Customer;
 import ticketing.TicketingSystem;
-
-import java.awt.event.*;
-import java.awt.*;
 
 // Sign up Page where a user can create an account and automatically sign in
 // Saves the customer in persistent storage

@@ -1,11 +1,10 @@
 package gui;
 
+import java.awt.event.*;
+import java.awt.*;
 import javax.swing.*;
 
 import customer.Customer;
-
-import java.awt.event.*;
-import java.awt.*;
 
 // Sign in Page which is the first thing a users sees when starting an application; can also sign up if doesnt have an account
 public class SignInPanel extends JPanel {

@@ -2,7 +2,6 @@ package gui;
 
 import java.awt.*;
 import java.awt.event.*;
-
 import javax.swing.*;
 
 import customer.Customer;
@@ -61,7 +60,7 @@ public class AccountPanel extends JPanel{
 
         // back and sign out button
         JButton homeButton = new JButton("Home");
-        HomeListener homeListener = new HomeListener();
+        HomeListener homeListener = new HomeListener(mainFrame);
         homeButton.addActionListener(homeListener);
 
         JButton signOutButton = new JButton("Sign Out");
@@ -103,12 +102,6 @@ public class AccountPanel extends JPanel{
     private class SignOutListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             signOut();
-        }
-    }
-
-    private class HomeListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            mainFrame.browse();
         }
     }
 }

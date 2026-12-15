@@ -1,8 +1,9 @@
 package theater;
 
 import java.util.*;
-import ticketing.*;
+
 import bookable.*;
+import ticketing.*;
 
 public class DriveInTheater extends Theater implements Concession {
     private List<ParkingSpace> spaces;
@@ -21,9 +22,8 @@ public class DriveInTheater extends Theater implements Concession {
         return new ArrayList<Bookable>(spaces);
     }
 
-    public List<Snack> buyItems() {
-        // WIP, will consult group
-        return new ArrayList<Snack>();
+    public double buySnacks(List<Snack> snacks) {
+        return orderConcessions(snacks);
     }
 
     public boolean requiresDoubleFeature() {

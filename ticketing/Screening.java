@@ -3,8 +3,9 @@ package ticketing;
 import java.util.*;
 import java.io.Serializable;
 import java.time.*;
-import theater.*;
+
 import bookable.*;
+import theater.*;
 
 public class Screening implements Serializable {
     private List<Movie> movies;

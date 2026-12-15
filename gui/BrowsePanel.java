@@ -57,23 +57,12 @@ public class BrowsePanel extends JPanel {
             movieButton.setPreferredSize(new Dimension(190, 290));
             movieButton.setVerticalTextPosition(SwingConstants.BOTTOM);
             movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
-            movieButton.addActionListener(new MovieListener(movie));
+            movieButton.addActionListener(new MovieListener(mainFrame, movie));
             
             resultsPanel.add(movieButton);
         }
 
         resultsPanel.revalidate();
         resultsPanel.repaint();
-    }
-
-    //listener used for each movie button
-    private class MovieListener implements ActionListener {
-        private final Movie movie;
-
-        public MovieListener(Movie movie) { this.movie = movie; }
-
-        public void actionPerformed(ActionEvent e) {
-            mainFrame.screenings(movie);
-        }
     }
 }

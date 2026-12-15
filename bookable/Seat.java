@@ -1,4 +1,5 @@
 package bookable;
+
 import java.util.List;
 
 // A seat in an indoor theater represented by a letter row and seat number.

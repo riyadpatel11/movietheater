@@ -3,15 +3,14 @@ package gui;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.IOException;
-
+import java.util.List;
 import javax.swing.*;
 
-import customer.Customer;
-import ticketing.*;
 import bookable.*;
-import java.util.List;
-
+import customer.Customer;
 import persistence.DataStore;
+import theater.*;
+import ticketing.*;
 
 // Main window of the map
 public class MainFrame extends JFrame{
@@ -140,8 +139,9 @@ public class MainFrame extends JFrame{
         showPage(CONFIRMATION);
     }
 
-    public void snacks(Screening screening, List<Bookable> bookable) {
-        showPage(BROWSE); //MARK: UPDATE
+    public void snacks(Theater theater) {
+        snacksPanel.refresh(theater);
+        showPage(SNACKS); //MARK: UPDATE
     }
 
     // helper function that saves all data to file, uses DataLoader.save()
