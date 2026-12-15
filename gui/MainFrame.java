@@ -134,13 +134,18 @@ public class MainFrame extends JFrame{
         showPage(ACCOUNT);
     }
 
+    public void manageBookings() {
+        accountPanel.getTabs().setSelectedIndex(1);
+        account();
+    }
+
     public void confirmation(Screening screening, List<Ticket> tickets) {
         confirmationPanel.refresh(screening, tickets);
         showPage(CONFIRMATION);
     }
 
-    public void snacks(Theater theater) {
-        snacksPanel.refresh(theater);
+    public void snacks(Ticket ticket) {
+        snacksPanel.refresh(ticket);
         showPage(SNACKS); //MARK: UPDATE
     }
 
