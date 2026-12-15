@@ -13,6 +13,12 @@ import bookable.Bookable;
 import theater.*;
 import customer.*;
 
+/*
+ * TicketingSystem: Manages the movies, theaters, and customer accounts. Handles 
+ * adding accounts, movies, and theaters. Also handles scheduling screenings, 
+ * searching and retrieving available movies and screenings, and managing ticket 
+ * bookings and cancellations.
+ */
 public class TicketingSystem implements Serializable {
     private List<Movie> movies;
     private List<Theater> theaters;
@@ -26,6 +32,7 @@ public class TicketingSystem implements Serializable {
         customers = new ArrayList<>();
     }
 
+    /* Customer Retrieval */
     public Customer getCustomerByName(String name) {
         if (!validateInput(name)) { return null; }
 
@@ -55,6 +62,7 @@ public class TicketingSystem implements Serializable {
         return input != null && !input.trim().isEmpty();
     }
 
+    /* Add objects */
     public boolean addAccount(String name, String email, String password) {
         //validate input
         if (!validateInput(name) || !validateInput(email) || !validateInput(password)) { return false; }
@@ -134,6 +142,7 @@ public class TicketingSystem implements Serializable {
         return theater;
     }
 
+    /* Manage Screenings */
     //screenings belong to theater but they can be created here
     public boolean scheduleScreening(Movie movie, Theater theater, LocalDateTime showTime) {
         //validate input
@@ -331,10 +340,13 @@ public class TicketingSystem implements Serializable {
         return matches;
     }
 
-    /* Booking Methods 
-     * 
-     */
-    //
+    /* Booking Methods
+     * These methods handle booking single or multiple tickets for a customer.
+     * They validate the booking request, reserve the selected seats, and create
+     * tickets using the customer's personal ticket price. They also handle
+     * ticket cancellations by updating the ticket status and removing the
+     * reservation from the screening and customer's ticket list.
+    */
     public Ticket bookSingleTicket(Customer customer, Screening screening, Bookable bookable) {
         //validate input
         if (customer == null || screening == null || bookable == null) { return null; }
@@ -350,7 +362,6 @@ public class TicketingSystem implements Serializable {
         return ticket;
     }
 
-    //
     public List<Ticket> bookGroupTickets(Customer customer, Screening screening, List<Bookable> bookables) {
         List<Ticket> tickets = new ArrayList<>();
 
@@ -360,6 +371,7 @@ public class TicketingSystem implements Serializable {
         if (!theaters.contains(screening.getTheater())) { return null; }
         if (screening.hasStarted()) { return null; }
 
+        //if screening is unable to allow this reservation, return null
         for (Bookable bookable : bookables) {
             if (!screening.reserve(bookable)) { 
                 return null; 
@@ -392,6 +404,7 @@ public class TicketingSystem implements Serializable {
         return true;
     }
 
+    /* Basic Getter Methods */
     public List<Movie> getMovies() {
         return movies;
     }
