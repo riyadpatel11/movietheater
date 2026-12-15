@@ -4,6 +4,8 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.TreeMap;
 import javax.swing.*;
 
 import ticketing.*;
@@ -22,9 +24,12 @@ public class MakeBookingPanel extends JPanel {
     private final List<Bookable> selectedSeats;
 
     private final JPanel seatsPanel;
+    private final JPanel screenPanel;
+    private final JPanel theaterPanel;
     private final JLabel availableLabel;
     private final JLabel selectedLabel;
-    private final JButton nextButton;
+    private final JLabel screenLabel;
+    private final JButton confirmButton;
 
     public MakeBookingPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
@@ -37,11 +42,11 @@ public class MakeBookingPanel extends JPanel {
         JPanel header = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton backButton = new JButton("Back");
         JButton homeButton = new JButton("Home");
-        nextButton = new JButton("Next");
+        confirmButton = new JButton("Confirm");
         
         backButton.addActionListener(e -> mainFrame.showPage(MainFrame.SCREENINGS));
         homeButton.addActionListener(e -> mainFrame.browse());
-        nextButton.addActionListener(new MakeBookingListener());
+        confirmButton.addActionListener(new MakeBookingListener());
 
         //create the seat counters to display in the header
         JPanel counters = new JPanel(new GridLayout(2, 1));
@@ -55,13 +60,30 @@ public class MakeBookingPanel extends JPanel {
         header.add(homeButton, BorderLayout.WEST);
         header.add(backButton, BorderLayout.WEST);
         header.add(counters, BorderLayout.EAST);
-        header.add(nextButton, BorderLayout.EAST);
+        header.add(confirmButton, BorderLayout.EAST);
 
         add(header, BorderLayout.NORTH);
 
         //CENTER: theater seating
+        //add a panel and label to indicate where the screen is
+        screenPanel = new JPanel();
         seatsPanel = new JPanel();
-        add(new JScrollPane(seatsPanel), BorderLayout.CENTER);
+        screenLabel = new JLabel("SCREEN");
+
+        screenPanel.setBackground(Color.DARK_GRAY);
+        screenPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+
+        screenLabel.setForeground(Color.WHITE);
+        screenLabel.setFont(new Font("Arial", Font.BOLD, 16));
+
+        screenPanel.add(screenLabel);
+
+        //combine the screen and the seats into one panel
+        theaterPanel = new JPanel(new BorderLayout(10, 10));
+        theaterPanel.add(screenPanel, BorderLayout.NORTH);
+        theaterPanel.add(new JScrollPane(seatsPanel), BorderLayout.CENTER);
+
+        add(theaterPanel, BorderLayout.CENTER);
     }
 
     public void refresh(Screening screening) {
@@ -69,44 +91,94 @@ public class MakeBookingPanel extends JPanel {
         selectedSeats.clear();
 
         seatsPanel.removeAll();
-        nextButton.setEnabled(false); //gray out until a seat is selected
+        confirmButton.setEnabled(false); //gray out until a seat is selected
 
         List<Bookable> allSeats = screening.getTheater().getSpots();
         List<Bookable> availableSeats = screening.getAvailableBookables();
 
-        //seats are displayed in a grid that's color coded based on availability
-        int columns = 8;
-        seatsPanel.setLayout(new GridLayout(0, columns, 8, 8));
+        //for an indoor theater, group seats by row
+        if (!allSeats.isEmpty() && allSeats.get(0) instanceof Seat) { 
+            seatsPanel.setLayout(new BoxLayout(seatsPanel, BoxLayout.Y_AXIS));
 
-        for (Bookable seat : allSeats) {
-            JButton seatButton = new JButton(seat.getId());
+            Map<Character, List<Bookable>> rows = new TreeMap<>();
 
-            //if seat is available, set color to green; otherwise, show as grayed out
-            if (availableSeats.contains(seat)) {
-                seatButton.setBackground(new Color(144, 238, 144));
-                seatButton.setOpaque(true);
-                seatButton.setBorderPainted(false);
+            for (Bookable seat : allSeats) {
+                Seat indoorSeat = (Seat) seat;
 
-                seatButton.addActionListener(e -> toggleSeat(seat, seatButton));
-            } else {
-                seatButton.setBackground(Color.LIGHT_GRAY);
-                seatButton.setOpaque(true);
-                seatButton.setEnabled(false);
+                rows.computeIfAbsent(indoorSeat.getRow(), k -> new ArrayList<>()).add(seat);
             }
 
-            seatButton.setToolTipText(seat.toString()); //shows price when you hover over a seat
-            seatsPanel.add(seatButton);
+            //create a separate panel for each row
+            for (Map.Entry<Character, List<Bookable>> entry : rows.entrySet()) {
+                JPanel rowPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 8));
+
+                //add row label
+                rowPanel.add(new JLabel("Row " + entry.getKey()));
+
+                //add all seats belonging to this row
+                for (Bookable seat : entry.getValue()) {
+                    rowPanel.add(createSeatButton(seat, availableSeats));
+                }
+
+                seatsPanel.add(rowPanel);
+            }
+        } else {
+            //drive-in and outdoor theaters have a grid layout instead 
+            seatsPanel.setLayout(new GridLayout(0, 8, 8, 8));
+
+            for (Bookable seat : allSeats) {
+                seatsPanel.add(createSeatButton(seat, availableSeats));
+            }
         }
+
+        seatsPanel.revalidate();
+        seatsPanel.repaint();
 
         availableLabel.setText("Available: " + screening.getAvailableCount() + " / " + screening.getTheater().getSpots().size());
         selectedLabel.setText("Selected: " + selectedSeats.size() + " | Remaining selection capacity: " + (screening.getAvailableCount() - selectedSeats.size()));
+    }
+
+    //creates the seat with the right color
+    private JButton createSeatButton(Bookable seat, List<Bookable> availableSeats) {
+        JButton seatButton = new JButton(seat.getId());
+
+        if (availableSeats.contains(seat)) {
+            seatButton.setBackground(getSeatColor(seat));
+            seatButton.setOpaque(true);
+            seatButton.setBorderPainted(false);
+
+            seatButton.addActionListener(e -> toggleSeat(seat, seatButton));
+        } else {
+            seatButton.setBackground(Color.LIGHT_GRAY);
+            seatButton.setOpaque(true);
+            seatButton.setEnabled(false);
+        }
+
+        double price = mainFrame.getCustomer().getPriceFor(seat);
+        seatButton.setToolTipText(String.format("%s - $%.2f", seat.getLabel(), price));
+
+        return seatButton;
+    }
+
+    //manage seat color to display between basic, enhanced, and luxury seating options for indoor theater
+    private Color getSeatColor(Bookable seat) {
+        if (seat instanceof LuxurySeat) {
+            return new Color(255, 215, 0); //gold
+        } else if (seat instanceof EnhancedSeat) {
+            return new Color(128, 0, 128); //purple
+        }
+        else if (seat instanceof BasicSeat) {
+            return new Color(144, 238, 144); //green
+        }
+
+        return Color.LIGHT_GRAY;
     }
 
     private void toggleSeat(Bookable seat, JButton seatButton) {
         //remove seat from selection if unselected and toggle color
         if (selectedSeats.contains(seat)) {
             selectedSeats.remove(seat);
-            seatButton.setBackground(new Color(144, 238, 144));
+            seatButton.setBackground(getSeatColor(seat));
         } else {
             int availableCount = screening.getAvailableCount();
 
@@ -126,7 +198,7 @@ public class MakeBookingPanel extends JPanel {
         selectedLabel.setText("Selected: " + selectedSeats.size() + " | Remaining selection capacity: " + (screening.getAvailableCount() - selectedSeats.size()));
 
         //keep button grayed out until they select a seat so selection is never empty
-        nextButton.setEnabled(!selectedSeats.isEmpty());
+        confirmButton.setEnabled(!selectedSeats.isEmpty());
     }
     
     //navigate to the confirmation page

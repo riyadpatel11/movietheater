@@ -369,8 +369,7 @@ public class TicketingSystem implements Serializable {
 
         //create ticket
         for (Bookable bookable : bookables) {
-            Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer,
-                    screening, bookable, new ArrayList<Snack>());
+            Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer, screening, bookable, new ArrayList<Snack>());
             customer.addTicket(ticket);
             tickets.add(ticket);
         }
