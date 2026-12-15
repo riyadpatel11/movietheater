@@ -7,6 +7,12 @@ import bookable.*;
 import customer.Customer;
 import theater.Snack;
 
+/*
+ * Ticket: Represents a customer's reservation for a specific seat at a screening.
+ * Stores the ticket ID, price, status, customer, screening, reserved seat, and
+ * any associated snacks. Provides methods to retrieve ticket details, update
+ * its status, and check whether it is still valid.
+*/
 public class Ticket implements Serializable {
     private final int ticketID;
     private final double price;
@@ -17,8 +23,7 @@ public class Ticket implements Serializable {
     private Bookable bookable;
     private List<Snack> snacks;
 
-    public Ticket(int ticketID, double price, TicketStatus status, Customer customer, Screening screening,
-                  Bookable bookable, List<Snack> snacks) {
+    public Ticket(int ticketID, double price, TicketStatus status, Customer customer, Screening screening, Bookable bookable, List<Snack> snacks) {
         this.ticketID = ticketID;
         this.price = price;
         this.status = status;
