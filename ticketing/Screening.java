@@ -7,6 +7,12 @@ import java.time.*;
 import bookable.*;
 import theater.*;
 
+/*
+ * Screening: Represents a scheduled movie showing at a theater, storing its
+ * movies, theater, showtime, and reserved seats. Supports single and double
+ * features, calculates screening duration and availability, and manages seat
+ * reservations and cancellations.
+*/
 public class Screening implements Serializable {
     private List<Movie> movies;
     private Theater theater;
