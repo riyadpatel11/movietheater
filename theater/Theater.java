@@ -2,6 +2,7 @@ package theater;
 
 import java.io.Serializable;
 import java.util.*;
+
 import ticketing.*;
 import bookable.*;
 
@@ -59,6 +60,8 @@ public abstract class Theater implements Serializable {
     }
 
     public abstract List<Bookable> getSpots();
+
+    public abstract double buySnacks(List<Snack> snacks);
 
     // true if all screenings must be a double feature
     public boolean requiresDoubleFeature() {

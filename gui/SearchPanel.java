@@ -1,8 +1,10 @@
 package gui;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.List;
+import java.util.ArrayList;
+import javax.swing.*;
 
 import theater.*;
 import ticketing.*;
@@ -40,7 +42,7 @@ public class SearchPanel extends JPanel {
         add(new JScrollPane(moviesPanel), BorderLayout.CENTER);
         add(new JScrollPane(theatersPanel), BorderLayout.SOUTH);
 
-        HomeListener homel = new HomeListener();
+        HomeListener homel = new HomeListener(mainFrame);
         SearchListener searchl = new SearchListener();
         AccountListener accountl = new AccountListener();
 
@@ -67,7 +69,7 @@ public class SearchPanel extends JPanel {
             movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
             moviesPanel.add(movieButton);
 
-            MovieListener moviel = new MovieListener(movie);
+            MovieListener moviel = new MovieListener(mainFrame, movie);
             movieButton.addActionListener(moviel);
         }
 
@@ -79,7 +81,7 @@ public class SearchPanel extends JPanel {
         theatersPanel.removeAll();
 
         for (Theater theater : mainFrame.getTicketingSystem().getTheaters()) {
-            String theaterDetails = "<html>" + theater.getName() + "<br>" + theater.getCity() + "</html>";
+            String theaterDetails = "<html>" + theater.getName() + "<br>(" + theater.getCity() + ")</html>";
             JButton theaterButton = new JButton(theaterDetails);
             theaterButton.setPreferredSize(new Dimension(100, 100));
             theatersPanel.add(theaterButton);
@@ -104,7 +106,7 @@ public class SearchPanel extends JPanel {
             movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
             moviesPanel.add(movieButton);
 
-            MovieListener moviel = new MovieListener(movie);
+            MovieListener moviel = new MovieListener(mainFrame, movie);
             movieButton.addActionListener(moviel);
         }
 
@@ -116,7 +118,7 @@ public class SearchPanel extends JPanel {
         theatersPanel.removeAll();
 
         for (Theater theater : mainFrame.getTicketingSystem().searchTheaterByNameCity(searchBar.getText())) {
-            String theaterDetails = "<html>" + theater.getName() + "<br>" + theater.getCity() + "</html>";
+            String theaterDetails = "<html>" + theater.getName() + "<br>(" + theater.getCity() + ")</html>";
             JButton theaterButton = new JButton(theaterDetails);
             theaterButton.setPreferredSize(new Dimension(100, 100));
             theatersPanel.add(theaterButton);
@@ -135,18 +137,6 @@ public class SearchPanel extends JPanel {
         showAllTheaters();
     }
 
-    class MovieListener implements ActionListener {
-        private final Movie movie;
-
-        public MovieListener(Movie movie) {
-            this.movie = movie;
-        }
-
-        public void actionPerformed(ActionEvent e) {
-            mainFrame.screenings(movie);
-        }
-    }
-
     class TheaterListener implements ActionListener {
         private final Theater theater;
 
@@ -155,14 +145,34 @@ public class SearchPanel extends JPanel {
         }
 
         public void actionPerformed(ActionEvent e) {
-            System.out.println("This button should take you to the Booking(?) page for "
-                    + theater.getName());
-        }
-    }
+            moviesPanel.removeAll();
 
-    class HomeListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            mainFrame.browse();
+            searchBar.setText(theater.getName() + " (" + theater.getCity() + ")");
+            List<Movie> movies = new ArrayList<Movie>();
+
+            for (Screening screening : theater.getScreenings()) {
+                for (Movie movie : screening.getMovies()) {
+                    if (!movies.contains(movie)) {
+                        movies.add(movie);
+                    }
+                }
+            }
+
+            for (Movie movie : movies) {
+                String movieDetails = "<html>" + movie.getName() + "<br>" + movie.getGenre() + "<br>"
+                        + movie.getRating() + "<br>" + movie.getReleaseDate().getYear() + "</html>";
+                JButton movieButton = new JButton(movieDetails, resizePoster(movie.getIcon()));
+                movieButton.setPreferredSize(new Dimension(190, 290));
+                movieButton.setVerticalTextPosition(SwingConstants.BOTTOM);
+                movieButton.setHorizontalTextPosition(SwingConstants.CENTER);
+                moviesPanel.add(movieButton);
+
+                MovieListener moviel = new MovieListener(mainFrame, movie);
+                movieButton.addActionListener(moviel);
+            }
+
+            revalidate();
+            repaint();
         }
     }
 
@@ -178,7 +188,7 @@ public class SearchPanel extends JPanel {
         }
     }
 
-    class AccountListener implements ActionListener {
+    private class AccountListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             mainFrame.account();
         }

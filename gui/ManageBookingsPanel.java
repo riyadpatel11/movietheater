@@ -5,12 +5,10 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
-
-import customer.Customer;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import customer.Customer;
 import ticketing.Movie;
 import ticketing.Screening;
 import ticketing.Ticket;
@@ -47,13 +45,18 @@ public class ManageBookingsPanel extends JPanel {
         }
 
         add(new JScrollPane(bookingsTable));
-       
+
+        JButton snacksButton = new JButton("Buy snacks at selected theater");
+        SnacksListener snacksListener = new SnacksListener();
+        snacksButton.addActionListener(snacksListener);
         
         // cancel booking button
         JButton cancelButton = new JButton("Cancel selected booking");
         CancelListener cancelListener = new CancelListener();
         cancelButton.addActionListener(cancelListener);
+
         JPanel footer = new JPanel(new FlowLayout());
+        footer.add(snacksButton);
         footer.add(cancelButton);
         add(footer, BorderLayout.SOUTH);
     }
@@ -96,6 +99,18 @@ public class ManageBookingsPanel extends JPanel {
         return names;
     }
 
+    private void buySnacks(){
+        int row = bookingsTable.getSelectedRow();
+
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a booking to buy snacks for.");
+            return;
+        }
+
+        Ticket ticket = tickets.get(row);
+        mainFrame.snacks(ticket.getScreening().getTheater());
+    }
+
     // cancel a booking corresponding to a selected row in the table
     private void cancelBooking(){
         int row = bookingsTable.getSelectedRow();
@@ -131,7 +146,13 @@ public class ManageBookingsPanel extends JPanel {
 
             refresh();
         }
-    };
+    }
+
+    private class SnacksListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            buySnacks();
+        }
+    }
 
     // Listener used for cancel button
     private class CancelListener implements ActionListener {

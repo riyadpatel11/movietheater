@@ -26,7 +26,7 @@ public abstract class Bookable implements Serializable {
 
     public String toString() {
 
-        return getLabel() + " ($" + price + ")";
+        return getLabel() + " (" + String.format("$%.2f", price) + ")";
     }
 
     //

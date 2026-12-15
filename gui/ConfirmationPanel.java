@@ -8,7 +8,8 @@ import java.util.*;
 import java.util.List;
 import javax.swing.*;
 
-import theater.Snack;
+import bookable.*;
+import theater.IndoorTheater;
 import ticketing.*;
 
 public class ConfirmationPanel extends JPanel {
@@ -18,9 +19,9 @@ public class ConfirmationPanel extends JPanel {
     private List<Ticket> tickets;
 
     private final JPanel confirmationPanel;
-    private JLabel orderConfirmation;
-    private JLabel screeningDetails;
-    private JLabel ticketDetails;
+    private final JLabel orderConfirmation;
+    private final JLabel screeningDetails;
+    private final JLabel ticketDetails;
 
     public ConfirmationPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
@@ -35,6 +36,7 @@ public class ConfirmationPanel extends JPanel {
         orderConfirmation.setHorizontalAlignment(SwingConstants.CENTER);
         screeningDetails.setHorizontalAlignment(SwingConstants.CENTER);
         ticketDetails.setHorizontalAlignment(SwingConstants.CENTER);
+        ticketDetails.setHorizontalTextPosition(SwingConstants.RIGHT);
 
         confirmationPanel.add(orderConfirmation, BorderLayout.NORTH);
         confirmationPanel.add(screeningDetails, BorderLayout.CENTER);
@@ -42,24 +44,21 @@ public class ConfirmationPanel extends JPanel {
 
         JPanel navigationPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 20));
         JButton homeButton = new JButton("Home");
-        JButton snackButton = new JButton("Snacks");
 
         navigationPanel.add(homeButton);
-        navigationPanel.add(snackButton);
 
         add(confirmationPanel, BorderLayout.CENTER);
         add(navigationPanel, BorderLayout.SOUTH);
 
-        HomeListener homel = new HomeListener();
-        SnackListener snackl = new SnackListener();
+        HomeListener homel = new HomeListener(mainFrame);
 
         homeButton.addActionListener(homel);
-        snackButton.addActionListener(snackl);
     }
 
     public void refresh(Screening screening, List<Ticket> tickets) {
         this.screening = screening;
         this.tickets = tickets;
+        boolean indoor = screening.getTheater() instanceof IndoorTheater;
 
         orderConfirmation.setText("Confirmation for " + tickets.get(0).getCustomer().getName());
 
@@ -80,27 +79,23 @@ public class ConfirmationPanel extends JPanel {
                 + String.format("$%.2f", tickets.get(0).getPrice());
         double totalPrice = tickets.get(0).getPrice();
 
+        if (indoor) {
+            tDetails += " " + ((Seat) tickets.get(0).getBookable()).getAmenities();
+        }
+
         if (tickets.size() > 1) {
             for (int i = 1; i < tickets.size(); i++) {
                 tDetails += "<br>" + tickets.get(i).getBookable().getLabel() + ": "
                         + String.format("$%.2f", tickets.get(i).getPrice());
                 totalPrice += tickets.get(i).getPrice();
+
+                if (indoor) {
+                    tDetails += " " + ((Seat) tickets.get(i).getBookable()).getAmenities();
+                }
             }
         }
 
         tDetails += "<br>Total: " + String.format("$%.2f", totalPrice) + "</html>";
         ticketDetails.setText(tDetails);
-    }
-
-    class HomeListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            mainFrame.browse();
-        }
-    }
-
-    class SnackListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-//            mainFrame.snacks(screening.getTheater());
-        }
     }
 }

@@ -1,8 +1,9 @@
 package theater;
 
 import java.util.*;
-import ticketing.*;
+
 import bookable.*;
+import ticketing.*;
 
 public class OutdoorTheater extends Theater implements Delivery {
     private List<GeneralAdmission> admissions;
@@ -21,9 +22,8 @@ public class OutdoorTheater extends Theater implements Delivery {
         return new ArrayList<Bookable>(admissions);
     }
 
-    public List<Snack> orderDelivery() {
-        // WIP, will consult group
-        return new ArrayList<Snack>();
+    public double buySnacks(List<Snack> snacks) {
+        return orderDelivery(snacks);
     }
 
     public boolean requiresDoubleFeature() {
