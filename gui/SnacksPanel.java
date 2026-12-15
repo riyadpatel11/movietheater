@@ -7,11 +7,12 @@ import java.util.ArrayList;
 import javax.swing.*;
 
 import theater.*;
+import ticketing.*;
 
 public class SnacksPanel extends JPanel {
     private final MainFrame mainFrame;
 
-    private Theater theater;
+    private Ticket ticket;
 
     private final JPanel menuPanel;
     private JLabel theaterDetails;
@@ -54,8 +55,9 @@ public class SnacksPanel extends JPanel {
         confirmButton.addActionListener(snackl);
     }
 
-    public void refresh(Theater theater) {
-        this.theater = theater;
+    public void refresh(Ticket ticket) {
+        this.ticket = ticket;
+        Theater theater = ticket.getScreening().getTheater();
 
         if (theater instanceof OutdoorTheater) {
             theaterDetails.setText("Delivery menu for " + theater.getName() + " (" + theater.getCity() + ")");
@@ -94,20 +96,24 @@ public class SnacksPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Please select at least one snack.");
         }
         else {
-            double total = theater.buySnacks(snacks);
+            double total = ticket.getScreening().getTheater().buySnacks(snacks);
 
             int choice = JOptionPane.showConfirmDialog(this, "Buy selected snacks for "
                     + String.format("$%.2f", total) + "?", "Buy snacks", JOptionPane.YES_NO_OPTION);
             if (choice == JOptionPane.YES_OPTION) {
                 JOptionPane.showMessageDialog(this, "You bought the selected snacks for "
                         + String.format("$%.2f", total) + ".");
-                mainFrame.browse();
+                ticket.getSnacks().addAll(snacks);
+                System.out.println(ticket.getSnacks());
+                mainFrame.saveData();
+                mainFrame.manageBookings();
             }
         }
     }
 
     private class SnacksConfirmListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+            Theater theater = ticket.getScreening().getTheater();
             List<Snack> selectedSnacks = new ArrayList<Snack>();
 
             for (int i = 0; i < theater.getMenu().size(); i++) {

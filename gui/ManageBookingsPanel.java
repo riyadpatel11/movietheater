@@ -108,7 +108,7 @@ public class ManageBookingsPanel extends JPanel {
         }
 
         Ticket ticket = tickets.get(row);
-        mainFrame.snacks(ticket.getScreening().getTheater());
+        mainFrame.snacks(ticket);
     }
 
     // cancel a booking corresponding to a selected row in the table
