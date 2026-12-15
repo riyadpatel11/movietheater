@@ -5,8 +5,10 @@ import java.time.LocalDate;
 import javax.swing.*;
 
 /*
- * MARK: add comments
- */
+ * Movie: Represents a movie in the booking system, storing its title, genre,
+ * rating, runtime, release date, and image path. Provides accessor methods
+ * to retrieve movie details and its poster image for the GUI.
+*/
 public class Movie implements Serializable {
     private final String name;
     private final String genre;
