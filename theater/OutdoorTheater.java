@@ -5,6 +5,8 @@ import java.util.*;
 import bookable.*;
 import ticketing.*;
 
+// An OutdoorTheater is a Theater with a List of GeneralAdmissions
+// It implements Delivery, which has a default method for calculating a purchase of Snacks
 public class OutdoorTheater extends Theater implements Delivery {
     private List<GeneralAdmission> admissions;
 

@@ -2,6 +2,8 @@ package theater;
 
 import java.io.Serializable;
 
+// A Snack has a name and a price
+// The price is never negative
 public class Snack implements Serializable {
     private String name;
     private double price;
