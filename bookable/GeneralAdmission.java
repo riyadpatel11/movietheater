@@ -1,4 +1,5 @@
 package bookable;
+
 // A general admission spot for a person at an outdoor theater. Extends Bookable
 public class GeneralAdmission extends Bookable {
     public static final double DEFAULT_PRICE = 10.0;

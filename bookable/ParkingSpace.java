@@ -1,6 +1,6 @@
 package bookable;
-// A parking spot for a car at a drive-in theater. Extends Bookable
 
+// A parking spot for a car at a drive-in theater. Extends Bookable
 public class ParkingSpace extends Bookable {
     public static final double DEFAULT_PRICE = 15.0;
 
