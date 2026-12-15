@@ -5,6 +5,8 @@ import java.util.*;
 import bookable.*;
 import ticketing.*;
 
+// A DriveInTheater is a Theater with a List of ParkingSpaces
+// It implements Concession, which has a default method for calculating a purchase of Snacks
 public class DriveInTheater extends Theater implements Concession {
     private List<ParkingSpace> spaces;
 

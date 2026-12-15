@@ -2,6 +2,8 @@ package theater;
 
 import java.util.*;
 
+// Delivery is an interface with a delivery fee
+// orderDelivery() sums the price of each Snack, then adds the delivery fee
 public interface Delivery {
     public static final double deliveryFee = 3.0;
 

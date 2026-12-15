@@ -9,6 +9,10 @@ import javax.swing.*;
 import theater.*;
 import ticketing.*;
 
+// A SearchPanel is a JPanel with a MainFrame and JComponents
+// It has a "Home" button, a search bar, a "Search" button, and an "Account" button
+// It displays Movies and Theaters based on the search bar contents
+//
 public class SearchPanel extends JPanel {
     private final MainFrame mainFrame;
 
@@ -16,6 +20,7 @@ public class SearchPanel extends JPanel {
     private final JPanel moviesPanel;
     private final JPanel theatersPanel;
 
+    // Set up the default components
     public SearchPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
 
@@ -51,12 +56,14 @@ public class SearchPanel extends JPanel {
         accountButton.addActionListener(accountl);
     }
 
+    // Normalize all poster sizes
     private ImageIcon resizePoster(ImageIcon original) {
         Image image = original.getImage().getScaledInstance(160, 240, Image.SCALE_SMOOTH);
 
         return new ImageIcon(image);
     }
 
+    // Show all Movies
     public void showAllMovies() {
         moviesPanel.removeAll();
 
@@ -77,6 +84,7 @@ public class SearchPanel extends JPanel {
         repaint();
     }
 
+    // Show all Theaters
     public void showAllTheaters() {
         theatersPanel.removeAll();
 
@@ -94,6 +102,7 @@ public class SearchPanel extends JPanel {
         repaint();
     }
 
+    // Show each Movie whose name/genre contains the search bar contents, or whose release year matches the contents
     public void showSearchedMovies() {
         moviesPanel.removeAll();
 
@@ -114,6 +123,7 @@ public class SearchPanel extends JPanel {
         repaint();
     }
 
+    // Show each Theater whose name or city contains the search bar contents
     public void showSearchedTheaters() {
         theatersPanel.removeAll();
 
@@ -131,12 +141,16 @@ public class SearchPanel extends JPanel {
         repaint();
     }
 
+    // Set to defaults
     public void refresh() {
         searchBar.setText("");
         showAllMovies();
         showAllTheaters();
     }
 
+    // TheaterListener is an ActionListener
+    // Upon pressing a Theater, this changes the search bar to match the Theater name and city
+    // It also displays the Movies that have Showings at the Theater
     class TheaterListener implements ActionListener {
         private final Theater theater;
 
@@ -176,6 +190,9 @@ public class SearchPanel extends JPanel {
         }
     }
 
+    // SearchListener is an ActionListener
+    // If the search bar is empty, it calls refresh()
+    // Otherwise, it shows searched Movies and Theaters
     class SearchListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             if (searchBar.getText().isEmpty()) {
@@ -188,6 +205,8 @@ public class SearchPanel extends JPanel {
         }
     }
 
+    // AccountListener is an ActionListener
+    // Upon pressing the "Account" button, it takes you to the Account page
     private class AccountListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             mainFrame.account();

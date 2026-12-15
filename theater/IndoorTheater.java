@@ -5,6 +5,8 @@ import java.util.*;
 import bookable.*;
 import ticketing.*;
 
+// An IndoorTheater is a Theater that has a List of Seats
+// It implements Concession, which has a default method for calculating a purchase of Snacks
 public class IndoorTheater extends Theater implements Concession {
     private List<Seat> seats;
 

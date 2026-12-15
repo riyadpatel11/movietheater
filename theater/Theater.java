@@ -6,6 +6,8 @@ import java.util.*;
 import ticketing.*;
 import bookable.*;
 
+// A Theater has a name, a city name, a List of Screenings, and a List of Snacks
+// addScreening() makes sure a new Screening is valid before adding it
 public abstract class Theater implements Serializable {
     private final String name;
     private final String city;

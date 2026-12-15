@@ -12,6 +12,9 @@ import bookable.*;
 import theater.IndoorTheater;
 import ticketing.*;
 
+// ConfirmationPanel is a JPanel with a MainFrame, a Screening, a List of Tickets, and JComponents
+// It displays a confirmation for the customer, the Screening details, and the details of each Ticket
+// It has a "Home" button and a "Bookings" button
 public class ConfirmationPanel extends JPanel {
     private final MainFrame mainFrame;
 
@@ -23,6 +26,7 @@ public class ConfirmationPanel extends JPanel {
     private final JLabel screeningDetails;
     private final JLabel ticketDetails;
 
+    // Set up the default components
     public ConfirmationPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
 
@@ -59,6 +63,7 @@ public class ConfirmationPanel extends JPanel {
         bookingButton.addActionListener(bookingsl);
     }
 
+    // Update components based on Screening and List of Tickets
     public void refresh(Screening screening, List<Ticket> tickets) {
         this.screening = screening;
         this.tickets = tickets;

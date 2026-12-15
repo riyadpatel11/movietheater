@@ -9,6 +9,9 @@ import javax.swing.*;
 import theater.*;
 import ticketing.*;
 
+// SnacksPanel is a JPanel with a MainFrame, a ticket, and JComponents
+// It displays theater details, snacks and counters, and whether there's an additional fee
+// It has a "Home" button and a "Confirm Purchase" button
 public class SnacksPanel extends JPanel {
     private final MainFrame mainFrame;
 
@@ -19,6 +22,7 @@ public class SnacksPanel extends JPanel {
     private final JPanel snacksPanel;
     private JLabel extraFee;
 
+    // Set up the default components for SnacksPanel
     public SnacksPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
 
@@ -55,6 +59,7 @@ public class SnacksPanel extends JPanel {
         confirmButton.addActionListener(snackl);
     }
 
+    // Update the components based on ticket's Theater
     public void refresh(Ticket ticket) {
         this.ticket = ticket;
         Theater theater = ticket.getScreening().getTheater();
@@ -91,6 +96,8 @@ public class SnacksPanel extends JPanel {
         }
     }
 
+    // Upon selecting at least one Snack, allows you to complete a purchase
+    // This adds the selected Snacks to the ticket, saves everything, then takes you to the Manage Bookings tab
     public void buy(List<Snack> snacks) {
         if (snacks.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please select at least one snack.");
@@ -110,6 +117,9 @@ public class SnacksPanel extends JPanel {
         }
     }
 
+    // SnacksConfirmListener is an ActionListener
+    // Upon pressing the "Confirm Purchase" button, it creates a List of Snacks based on each counter
+    // It calls buy() on these selected Snacks
     private class SnacksConfirmListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             Theater theater = ticket.getScreening().getTheater();
