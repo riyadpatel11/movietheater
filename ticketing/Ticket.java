@@ -1,9 +1,11 @@
 package ticketing;
 
 import java.io.Serializable;
+import java.util.*;
 
 import bookable.*;
 import customer.Customer;
+import theater.Snack;
 
 public class Ticket implements Serializable {
     private final int ticketID;
@@ -13,14 +15,17 @@ public class Ticket implements Serializable {
     private Customer customer;
     private Screening screening;
     private Bookable bookable;
+    private List<Snack> snacks;
 
-    public Ticket(int ticketID, double price, TicketStatus status, Customer customer, Screening screening, Bookable bookable) {
+    public Ticket(int ticketID, double price, TicketStatus status, Customer customer, Screening screening,
+                  Bookable bookable, List<Snack> snacks) {
         this.ticketID = ticketID;
         this.price = price;
         this.status = status;
         this.customer = customer;
         this.screening = screening;
         this.bookable = bookable;
+        this.snacks = snacks;
     }
 
     //getters
@@ -30,6 +35,7 @@ public class Ticket implements Serializable {
     public Customer getCustomer() { return customer; }
     public Screening getScreening() { return screening; }
     public Bookable getBookable() { return bookable; }
+    public List<Snack> getSnacks() { return snacks; }
 
     public void updateStatus(TicketStatus status) { 
         this.status = status; 
@@ -40,7 +46,8 @@ public class Ticket implements Serializable {
     }
 
     public String toString() {
-        String message = ticketID + " is " + status + ". \nName: " + customer.getName() + " \nTheater: " + screening.getTheater() + " \nTime: " + screening.getShowTime();
+        String message = ticketID + " is " + status + ". \nName: " + customer.getName() + " \nTheater: "
+                + screening.getTheater() + " \nTime: " + screening.getShowTime();
         return message;
     }
 }

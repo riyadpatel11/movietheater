@@ -16,6 +16,7 @@ public class AccountPanel extends JPanel{
     private final JLabel tierLabel;
 
     // keep tabs as fields to be able to refresh them
+    private final JTabbedPane tabs;
     private final UpgradePanel upgradePanel;
     private final ManageBookingsPanel bookingsPanel;
     private final ChangePasswordPanel passwordPanel;
@@ -51,7 +52,7 @@ public class AccountPanel extends JPanel{
         passwordPanel = new ChangePasswordPanel(mainFrame, this);
         bookingsPanel = new ManageBookingsPanel(mainFrame, this);
 
-        JTabbedPane tabs = new JTabbedPane();
+        tabs = new JTabbedPane();
         tabs.addTab("Upgrade to Preferred", upgradePanel);
         tabs.addTab("Manage Bookings", bookingsPanel);
         tabs.addTab("Change Password", passwordPanel);
@@ -97,6 +98,9 @@ public class AccountPanel extends JPanel{
         }
     }
 
+    public JTabbedPane getTabs() {
+        return tabs;
+    }
 
     // Listener used for Sign Out button
     private class SignOutListener implements ActionListener {

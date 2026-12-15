@@ -344,7 +344,8 @@ public class TicketingSystem implements Serializable {
         if (!screening.reserve(bookable)) { return null; }
 
         //create ticket
-        Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer, screening, bookable);
+        Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer,
+                screening, bookable, new ArrayList<Snack>());
         customer.addTicket(ticket);
 
         return ticket;
@@ -368,7 +369,8 @@ public class TicketingSystem implements Serializable {
 
         //create ticket
         for (Bookable bookable : bookables) {
-            Ticket ticket = new Ticket(ticketID++, bookable.getPrice(), TicketStatus.RESERVED, customer, screening, bookable);
+            Ticket ticket = new Ticket(ticketID++, customer.getPriceFor(bookable), TicketStatus.RESERVED, customer,
+                    screening, bookable, new ArrayList<Snack>());
             customer.addTicket(ticket);
             tickets.add(ticket);
         }

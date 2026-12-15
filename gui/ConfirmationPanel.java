@@ -44,15 +44,19 @@ public class ConfirmationPanel extends JPanel {
 
         JPanel navigationPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 20));
         JButton homeButton = new JButton("Home");
+        JButton bookingButton = new JButton("Bookings");
 
         navigationPanel.add(homeButton);
+        navigationPanel.add(bookingButton);
 
         add(confirmationPanel, BorderLayout.CENTER);
         add(navigationPanel, BorderLayout.SOUTH);
 
         HomeListener homel = new HomeListener(mainFrame);
+        BookingsListener bookingsl = new BookingsListener(mainFrame);
 
         homeButton.addActionListener(homel);
+        bookingButton.addActionListener(bookingsl);
     }
 
     public void refresh(Screening screening, List<Ticket> tickets) {
