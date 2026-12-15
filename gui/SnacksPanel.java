@@ -104,7 +104,6 @@ public class SnacksPanel extends JPanel {
                 JOptionPane.showMessageDialog(this, "You bought the selected snacks for "
                         + String.format("$%.2f", total) + ".");
                 ticket.getSnacks().addAll(snacks);
-                System.out.println(ticket.getSnacks());
                 mainFrame.saveData();
                 mainFrame.manageBookings();
             }

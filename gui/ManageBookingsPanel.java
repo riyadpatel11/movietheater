@@ -9,13 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import customer.Customer;
+import theater.Snack;
 import ticketing.Movie;
 import ticketing.Screening;
 import ticketing.Ticket;
 
 // Manage bookings tab in AccountPanel, can view and cancel tickets
 public class ManageBookingsPanel extends JPanel {
-    private static final String[] COLUMN_NAMES = {"Ticket #", "Movie", "Cinema", "Time", "Spot", "Price"};
+    private static final String[] COLUMN_NAMES = {"Ticket #", "Movie", "Cinema", "Time", "Spot", "Snacks", "Price"};
     private static DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("EEE MMM d, h:mm a");
 
     private MainFrame mainFrame;
@@ -74,12 +75,13 @@ public class ManageBookingsPanel extends JPanel {
             Screening screening = ticket.getScreening();
 
             Object[] row = {
-                ticket.getTicketID(),
-                getMovieNames(screening),
-                screening.getTheater().getName() + " (" + screening.getTheater().getCity() + ")",
-                screening.getShowTime().format(TIME_FORMAT),
-                ticket.getBookable().getLabel(),
-                String.format("$%.2f", ticket.getPrice())
+                    ticket.getTicketID(),
+                    getMovieNames(screening),
+                    screening.getTheater().getName() + " (" + screening.getTheater().getCity() + ")",
+                    screening.getShowTime().format(TIME_FORMAT),
+                    ticket.getBookable().getLabel(),
+                    getSnackNames(ticket.getSnacks()),
+                    String.format("$%.2f", ticket.getPrice())
             };
             tableModel.addRow(row);
             tickets.add(ticket);
@@ -109,6 +111,20 @@ public class ManageBookingsPanel extends JPanel {
 
         Ticket ticket = tickets.get(row);
         mainFrame.snacks(ticket);
+    }
+
+    private String getSnackNames(List<Snack> snacks) {
+        String names = "";
+
+        for (Snack snack : snacks) {
+            if (!names.isEmpty()) {
+                names += " + ";
+            }
+
+            names += snack.getName();
+        }
+
+        return names;
     }
 
     // cancel a booking corresponding to a selected row in the table
